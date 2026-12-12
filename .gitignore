@@ -1,4 +1,12 @@
 venv/
+.venv/
 __pycache__/
-logs/
-.envpass*.txt
+*.pyc
+.env
+pass*.txt
+node_modules/
+web/dist/
+.vscode/
+*.zip
+crisislink-stage*/
+*_work/
