@@ -1,0 +1,41 @@
+Judgement calls in heldout_v4_draft.jsonl. Check each one against the guide before you accept the file.
+
+ZONE BY LETTER
+The reports write "in C", "in B", "in A". The guide says Zone-A/B/C "as written". The draft treats a bare letter as naming the zone. Decide this once and apply it to every line.
+
+PROBLEM-ONLY REPORTS (resource and quantity null, zone kept)
+Lines 14 (food store flooded), 40 (drain blocked), 42 (road blocked), 45 (bridge damaged), 46 (volunteers sent), 47 (team arrived), 48 (supplies moved).
+Lines 42 and 45 could still be transport needs. The guide says null, so the draft uses null.
+
+QUANTITY
+- Line 8 (200 people, no clean water): null. A headcount, not a stated need.
+- Line 10 (12 families asking for food): 12. They are asking.
+- Line 15 (twenty families out in the open, tents shredded): null. The number describes people, not an amount asked for.
+- Line 20 (150 people in the shelter): null. Headcount.
+- Line 30 (one person is diabetic): null. Headcount.
+- Line 43 (8 elderly needing transport): 8. They need moving, so the number is the amount needed.
+
+SEVERAL ITEMS (main one labelled, rest in notes)
+- Line 5, jerrycans of water: WATER. Water is the need, and jerrycans are the unit.
+- Line 13, flour and cooking oil: FOOD. Oil is the rest.
+- Line 24, blankets and dry clothes: CLOTHING. Dry clothes are the rest.
+- Line 29, clinic supplies finished: MEDICINE. No single item is named.
+- Line 33, pump broken, need a mechanic: OTHER. The need is a service. The pump is not labelled.
+- Line 37, shovels and a crowbar: EQUIPMENT. Crowbar is the rest.
+- Line 50, out of baby formula and soap: FOOD. Soap is the rest, and would be OTHER.
+
+EQUIPMENT OR OTHER
+- Line 7, main tank cracked: EQUIPMENT, because a tank is a container.
+- Line 4, well pump stopped yesterday: EQUIPMENT, HIGH, because "yesterday" means an ongoing problem.
+- Line 44, family stuck on the roof, need a boat: OTHER, for rescue or transport. Strong candidate for review: it is a life-safety case with no listed timing word, so urgency is null.
+
+"NOW" THAT IS NOT URGENCY
+- Line 7 ("collecting rainwater now") and line 47 ("resting now") describe the present, not how soon. Urgency null.
+
+EXPLICIT URGENCY WORDS USED
+- Line 2 "badly, since morning": HIGH.
+- Line 9 "this morning": HIGH.
+- Line 17 "leaking badly": HIGH.
+- Line 19 "last night": HIGH.
+- Line 26 "soon": HIGH.
+- Line 43 "tonight": HIGH.

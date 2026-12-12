@@ -1,0 +1,45 @@
+Judgement calls in heldout_v5_draft.jsonl. Check each one against the guide before you accept the file.
+
+ZONE BY LETTER
+Reports write "in C", "in B", "in A", and some just "C". Same rule as the second set: a bare capital letter names the zone.
+
+PROBLEM-ONLY REPORTS (resource and quantity null, zone kept if named)
+6 well contaminated, people sick (zone D, so zone null).
+8 supply cut to the east block, three days now. Problem only. "now" describes how long it has lasted, so urgency is null. This is the closest call in the set.
+40 washing point broken, water not usable. Problem only.
+44 road to the clinic washed out. Problem only.
+46, 47, 48 team and volunteer status lines.
+
+QUANTITY
+- 5 water for about sixty people: 60, because they are asking for water for that many.
+- 11 a hundred people got nothing to eat: null, a headcount, not a stated amount needed.
+- 15 six families exposed: null, a headcount.
+- 43 a family cut off: null. Rescue with no count of people to move.
+- 45 two men trapped: null, for the same reason.
+- 49 twenty tarps, make it thirty: 30, the corrected number.
+- 17 four large tarps: 4.
+
+SEVERAL ITEMS (main one labelled, rest in notes)
+- 1 pump seized, no water for the ward: EQUIPMENT. The pump is the item that failed, and the water is the effect.
+- 4 reservoir tank cracked: EQUIPMENT, because a tank is a container.
+- 10 cooking oil, everything is dry: FOOD. Rest is the dry stores.
+- 12 rice finished, on lentils: FOOD. Lentils are the rest.
+- 14 kitchen stopped, no gas: FOOD. Gas is the rest.
+- 29 health tent, no supplies, not even gloves: MEDICINE. Gloves count as medical supplies.
+- 50 gloves and bandages: MEDICINE.
+
+EQUIPMENT OR OTHER
+- 36 tractor broke down, can't move supplies: EQUIPMENT, treated like the ambulance in the guide. Judge whether a vehicle counts as equipment or transport.
+- 42 bus stuck on flooded road, people inside: OTHER (rescue or transport), null quantity.
+- 43 boat for a family: OTHER (transport).
+- 38 latrines need emptying: OTHER (sanitation service).
+
+WORDS THAT SET URGENCY
+- 2 standpipe since dawn: HIGH (problem since earlier today).
+- 7 tanker never came today: HIGH.
+- 11 nothing to eat today: HIGH.
+- 45 two men are trapped: CRITICAL. "trapped" is in the guide's CRITICAL list.
+- Lines with "freezing", "cold all night", "all night": no listed timing word, so null.
+
+CORRECTIONS
+- 49 uses the corrected number, 30.

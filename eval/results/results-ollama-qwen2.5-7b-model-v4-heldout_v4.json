@@ -1,0 +1,921 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "urgency_mode": "model",
+  "prompt_version": "v4",
+  "source": "heldout_v4.jsonl",
+  "messages": 50,
+  "field_accuracy": {
+    "resource_type": 0.82,
+    "quantity": 0.94,
+    "urgency": 0.56,
+    "zone": 0.9
+  },
+  "all_four_accuracy": 0.34,
+  "urgency_rule_v1_accuracy": 0.84,
+  "urgency_rule_v2_accuracy": 0.84,
+  "quantities_dropped": 0,
+  "failures": 0,
+  "rows": [
+    {
+      "text": "the water tank at the school is empty and we have kids there",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "zone B needs water badly, the pump has been broken since morning",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "no drinking water left in C, families are walking to the river",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the well pump in Zone A stopped working yesterday",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": "LOW",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "need about forty jerrycans of water for the east camp",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": 40,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": 40,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "people in zone-b are drinking from the drain, please send water",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": null,
+        "urgency": "CRITICAL",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the main tank cracked in the storm, we're collecting rainwater now",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "two hundred people at the north shelter have no clean water",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": 200,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "ran out of food at the community hall this morning",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "got": {
+        "resource_type": "FOOD",
+        "quantity": null,
+        "urgency": "LOW",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "got 12 families asking for food on the east side",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": 12,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "FOOD",
+        "quantity": 12,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the kitchen in Zone C has no rice left, we can stretch the beans",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "FOOD",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "baby food finished here, we have four infants",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "FOOD",
+        "quantity": 4,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "need flour and cooking oil in zone A, nothing else",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "FOOD",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "the food store in B was flooded, most of it is spoiled",
+      "expected": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "tents in Zone A are shredded, about twenty families are out in the open",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the shelter on 5th street is full, turning people away",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "we need tarps in C, the roofs are leaking badly",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "families sleeping outside near the church in Zone B, no cover at all",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the big tent collapsed under the wind last night",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "got": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "shelter in zone-b is packed, maybe 150 people and more coming",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "SHELTER",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the children in Zone A are wet and cold, need clothes",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "no blankets left at the shelter on 5th street",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "need small clothes for a toddler in C, everything she has is soaked",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "people are shivering here, we need blankets and dry clothes",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "the clothes store in B is empty, everyone asking for jackets",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "one of the kids is sick in Zone A, we need medicine here soon",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "the clinic in C is out of antibiotics",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": "LOW",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "we have a fever going around zone-b, need paracetamol",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": "LOW",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "clinic supplies finished, we can't treat the wounds here",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "need insulin in Zone A, one person is diabetic",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": 1,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the health post in B has no bandages or antiseptic left",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the generator at the clinic died, need fuel or a new one",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the pump in Zone C is broken, need a mechanic",
+      "expected": {
+        "resource_type": "OTHER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "our chainsaw broke in B, we can't clear the fallen trees",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "need a working generator in zone-b for the lighting",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the water pump in A needs a new part, it's dead",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "we need tools in C, shovels and a crowbar",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "the toilets in Zone D are overflowing, someone should come check",
+      "expected": {
+        "resource_type": "OTHER",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "OTHER",
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "no soap left in C, people can't wash their hands",
+      "expected": {
+        "resource_type": "OTHER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "OTHER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "the drain in zone-b is blocked and the water is standing",
+      "expected": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "need hygiene kits in Zone A, especially for the women",
+      "expected": {
+        "resource_type": "OTHER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the road to the north camp is blocked, trucks can't get through",
+      "expected": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "we have 8 elderly people who need transport out of here tonight",
+      "expected": {
+        "resource_type": "OTHER",
+        "quantity": 8,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 8,
+        "urgency": "HIGH",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "a family is stuck on the roof in Zone A, need a boat",
+      "expected": {
+        "resource_type": "OTHER",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": "CRITICAL",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the bridge in C is damaged, we can't move people across",
+      "expected": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "sent 4 volunteers to the west gate, they'll wait for instructions",
+      "expected": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": "CRITICAL",
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "the team from Zone B arrived, they're resting now",
+      "expected": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": null
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "we moved the supplies to the church in C, all counted",
+      "expected": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": null,
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": true
+    },
+    {
+      "text": "we need 30 blankets in Zone A, sorry make that 50",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": 50,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": 50,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    },
+    {
+      "text": "we're out of baby formula and soap in C, both finished",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "model",
+      "correct": false
+    }
+  ]
+}

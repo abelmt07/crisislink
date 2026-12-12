@@ -1,0 +1,561 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "urgency_mode": "rule",
+  "prompt_version": "v4c",
+  "source": "dev_messages_30.jsonl",
+  "messages": 30,
+  "field_accuracy": {
+    "resource_type": 0.9,
+    "quantity": 0.9,
+    "urgency": 0.8666666666666667,
+    "zone": 1.0
+  },
+  "all_four_accuracy": 0.7333333333333333,
+  "urgency_rule_v1_accuracy": 0.6,
+  "urgency_rule_v2_accuracy": 0.8666666666666667,
+  "quantities_dropped": 0,
+  "failures": 0,
+  "rows": [
+    {
+      "text": "need 60 blankets zone B urgent",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": 60,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": 60,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "water pumps for flooded school zone A not urgent",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": "LOW",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": null,
+        "urgency": "LOW",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone C clinic out of insulin need 12 vials asap",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": 12,
+        "urgency": "CRITICAL",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": 12,
+        "urgency": "CRITICAL",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "could use maybe forty tarps zone A no rush",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": 40,
+        "urgency": "LOW",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": 40,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": false
+    },
+    {
+      "text": "200 meals ready zone B but need pickup today",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": 200,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "FOOD",
+        "quantity": 200,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone C needs drinking water 3 pallets sometime this week",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": 3,
+        "urgency": "MEDIUM",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": 3,
+        "urgency": "MEDIUM",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "urgent 5 first aid kits zone A",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": 5,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": 5,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone B shelter has 18 families need blankets and mats",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": null,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "generator fuel zone C 2 drums not urgent but soon",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 2,
+        "urgency": "LOW",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 2,
+        "urgency": "LOW",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone A school needs 30 desks? actually make it 35",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 35,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 35,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "critical zone B needs 8 oxygen cylinders now",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": 8,
+        "urgency": "CRITICAL",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": 8,
+        "urgency": "CRITICAL",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "need food zone C around 150 people timing flexible",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": 150,
+        "urgency": "LOW",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "FOOD",
+        "quantity": 150,
+        "urgency": null,
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": false
+    },
+    {
+      "text": "zone A needs 4 water tanks urgent",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": 4,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": 4,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone B 20 hygiene kits please when you can",
+      "expected": {
+        "resource_type": "OTHER",
+        "quantity": 20,
+        "urgency": "LOW",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": 20,
+        "urgency": null,
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": false
+    },
+    {
+      "text": "zone C needs 10 wheelchairs urgent elderly stuck upstairs",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 10,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 10,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "need 25 cots zone A asap",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": 25,
+        "urgency": "CRITICAL",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "SHELTER",
+        "quantity": 25,
+        "urgency": "CRITICAL",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone B water situation bad need 500 liters not urgent yet",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": 500,
+        "urgency": "LOW",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": 500,
+        "urgency": "LOW",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone C needs 3 nurses urgently",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": 3,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": false
+    },
+    {
+      "text": "zone A needs 12 flashlights and 4 batteries no timing given",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 12,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 12,
+        "urgency": null,
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone B blankets 80 urgent",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": 80,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": 80,
+        "urgency": "HIGH",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone C needs 6 tents medium priority",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": 6,
+        "urgency": "MEDIUM",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "SHELTER",
+        "quantity": 6,
+        "urgency": "MEDIUM",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone A need 40 food parcels critical",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": 40,
+        "urgency": "CRITICAL",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "FOOD",
+        "quantity": 40,
+        "urgency": "CRITICAL",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone B 15 medical kits not urgent",
+      "expected": {
+        "resource_type": "MEDICINE",
+        "quantity": 15,
+        "urgency": "LOW",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "MEDICINE",
+        "quantity": null,
+        "urgency": "LOW",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": false
+    },
+    {
+      "text": "zone C need 3 water purification units urgent",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": 3,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 3,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": false
+    },
+    {
+      "text": "zone A 9 sleeping bags sometime tomorrow",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": 9,
+        "urgency": "MEDIUM",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": 9,
+        "urgency": "HIGH",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": false
+    },
+    {
+      "text": "zone B 50 cans of food asap",
+      "expected": {
+        "resource_type": "FOOD",
+        "quantity": 50,
+        "urgency": "CRITICAL",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "FOOD",
+        "quantity": 50,
+        "urgency": "CRITICAL",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone C needs 7 tarps urgent",
+      "expected": {
+        "resource_type": "SHELTER",
+        "quantity": 7,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "SHELTER",
+        "quantity": 7,
+        "urgency": "HIGH",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone A need 100 bottles of water low priority",
+      "expected": {
+        "resource_type": "WATER",
+        "quantity": 100,
+        "urgency": "LOW",
+        "zone": "Zone-A"
+      },
+      "got": {
+        "resource_type": "WATER",
+        "quantity": 100,
+        "urgency": "LOW",
+        "zone": "Zone-A"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone B 4 generators needed critical",
+      "expected": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 4,
+        "urgency": "CRITICAL",
+        "zone": "Zone-B"
+      },
+      "got": {
+        "resource_type": "EQUIPMENT",
+        "quantity": 4,
+        "urgency": "CRITICAL",
+        "zone": "Zone-B"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": true
+    },
+    {
+      "text": "zone C 11 blankets maybe 13 not urgent",
+      "expected": {
+        "resource_type": "CLOTHING",
+        "quantity": 13,
+        "urgency": "LOW",
+        "zone": "Zone-C"
+      },
+      "got": {
+        "resource_type": "CLOTHING",
+        "quantity": 11,
+        "urgency": "LOW",
+        "zone": "Zone-C"
+      },
+      "quantity_dropped": false,
+      "urgency_source": "rule",
+      "correct": false
+    }
+  ]
+}

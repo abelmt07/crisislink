@@ -1,0 +1,17 @@
+Notes on the 15 hand-written reports (label decisions, main item and the rest)
+
+1. tank at the school: WATER. "kids there" is not a timing word, so urgency null.
+2. 30 blankets, zone A, tonight: CLOTHING, 30, HIGH.
+3. a few torches, no rush: EQUIPMENT, null quantity ("a few" is not a number), LOW. Reads as a stock report; could be a request for more.
+4. water badly, pump broken since morning: WATER (main). "badly" and an ongoing problem both give HIGH. Rest: pump repair (EQUIPMENT, not labelled).
+5. 12 families, food, east side: FOOD, 12 (families), urgency null. No zone named.
+6. sick kid, medicine soon: MEDICINE, null quantity, HIGH ("soon").
+7. no blankets at the shelter on 5th street: CLOTHING, null quantity, null urgency.
+8. enough water for now, low on soap: OTHER (soap is hygiene; main need). Water is covered, so not labelled. LOW from "for now".
+9. road to north camp blocked: all null. A problem, not a request for help.
+10. 8 elderly people, transport tonight: OTHER (transport), 8 people, HIGH.
+11. toilets in zone D overflowing: OTHER (sanitation service), zone null (D is not a known zone), urgency null.
+12. out of baby formula: FOOD (formula), null quantity, null urgency. Rest: no other food need.
+13. generator at the clinic died: EQUIPMENT (generator, main). Fuel is also EQUIPMENT, so both are the same category.
+14. 4 volunteers sent to the west gate: all null. Volunteers are help offered, not a need.
+15. running low on everything, maybe 20 people: resource null (no single main item), quantity null (20 is a headcount, not a need, and "maybe" is uncertain), HIGH ("running low").

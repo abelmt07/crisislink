@@ -1,0 +1,15 @@
+{"text": "the tank at the school is empty and we have kids there", "resource_type": "WATER", "quantity": null, "urgency": null, "zone": null}
+{"text": "need about 30 blankets zone A, it's cold tonight", "resource_type": "CLOTHING", "quantity": 30, "urgency": "HIGH", "zone": "Zone-A"}
+{"text": "we only have a few torches left, no rush", "resource_type": "EQUIPMENT", "quantity": null, "urgency": "LOW", "zone": null}
+{"text": "zone B needs water badly, the pump is broken since morning", "resource_type": "WATER", "quantity": null, "urgency": "HIGH", "zone": "Zone-B"}
+{"text": "got 12 families asking for food in the east side", "resource_type": "FOOD", "quantity": 12, "urgency": null, "zone": null}
+{"text": "one of the kids is sick, we need medicine here soon", "resource_type": "MEDICINE", "quantity": null, "urgency": "HIGH", "zone": null}
+{"text": "no blankets left at the shelter on 5th street", "resource_type": "CLOTHING", "quantity": null, "urgency": null, "zone": null}
+{"text": "zone C has enough water for now but we're low on soap", "resource_type": "OTHER", "quantity": null, "urgency": "LOW", "zone": "Zone-C"}
+{"text": "the road to the north camp is blocked, trucks can't get through", "resource_type": null, "quantity": null, "urgency": null, "zone": null}
+{"text": "we have 8 elderly people who need transport out of here tonight", "resource_type": "OTHER", "quantity": 8, "urgency": "HIGH", "zone": null}
+{"text": "someone should come check the toilets in zone D, they're overflowing", "resource_type": "OTHER", "quantity": null, "urgency": null, "zone": null}
+{"text": "we're okay on food but completely out of baby formula", "resource_type": "FOOD", "quantity": null, "urgency": null, "zone": null}
+{"text": "the generator at the clinic died, need fuel or a new one", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": null}
+{"text": "sent 4 volunteers to the west gate, they'll wait for instructions", "resource_type": null, "quantity": null, "urgency": null, "zone": null}
+{"text": "running low on everything at the main hall, maybe 20 people here", "resource_type": null, "quantity": null, "urgency": "HIGH", "zone": null}

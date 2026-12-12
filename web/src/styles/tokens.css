@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* Spacious foundations, applied to the night operations floor.
+   Typography: Open Sans for text, Montserrat for display, IBM Plex Mono for numbers.
+   Scale: 12, 14, 16, 18, 24, 30, 36 px. One display step exists for totals only.
+   Spacing: 8-point grid. Use multiples of 8px for layout. 4px is allowed for icon and label gaps.
+   Colour is semantic. Teal is the only action colour. Urgency colours mean urgency and nothing else. */
+@theme {
+  /* Type families */
+  --font-sans: "Open Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Montserrat Variable", "Open Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale: size and line height */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 2.5rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.75rem;
+  /* Display step: reserved for the four totals and the page title. */
+  --text-display: 6rem;
+  --text-display--line-height: 1;
+
+  --tracking-display: -0.04em;
+
+  /* Surfaces and text */
+  --color-canvas: #0B1014;
+  --color-panel: #111A21;
+  --color-raised: #17232C;
+  --color-line: #222E38;
+  --color-line-strong: #33434E;
+  --color-fg: #E8EEF2;
+  --color-fg-soft: #A3B1BB;
+  --color-fg-faint: #768794;
+
+  /* Action */
+  --color-accent: #3FE0D0;
+  --color-accent-hover: #6AEBDD;
+  --color-accent-soft: rgb(63 224 208 / 0.10);
+  --color-accent-line: rgb(63 224 208 / 0.45);
+  --color-focus: #7FF3E6;
+
+  /* Urgency and status. Always paired with a text label, never colour alone. */
+  --color-critical: #F0524F;
+  --color-critical-soft: rgb(240 82 79 / 0.12);
+  --color-critical-line: rgb(240 82 79 / 0.55);
+  --color-high: #F59E42;
+  --color-high-soft: rgb(245 158 66 / 0.12);
+  --color-high-line: rgb(245 158 66 / 0.5);
+  --color-medium: #E9D44C;
+  --color-medium-soft: rgb(233 212 76 / 0.10);
+  --color-medium-line: rgb(233 212 76 / 0.45);
+  --color-low: #6CC27A;
+  --color-low-soft: rgb(108 194 122 / 0.12);
+  --color-low-line: rgb(108 194 122 / 0.45);
+
+  /* Shape: one radius for controls, cards and panels. Pills only for status. */
+  --radius-md: 6px;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    background: var(--color-canvas);
+    color: var(--color-fg);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible focus on every interactive element. 3px ring, 2px offset. */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Heat map: each cell's strength is its share of the largest gap, set through --heat. */
+.heat {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: separate;
+  border-spacing: 8px;
+  text-align: left;
+}
+
+.heat-head {
+  padding: 0 8px 8px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-fg-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.heat-rowhead {
+  padding-right: 16px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-fg);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.heat-cell {
+  height: 56px;
+  min-width: 112px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  text-align: right;
+  vertical-align: middle;
+  font-size: var(--text-lg);
+  color: var(--color-fg-faint);
+  background: var(--color-raised);
+  transition:
+    background-color 0.6s var(--ease-out-quint),
+    color 0.6s var(--ease-out-quint);
+}
+
+.heat-cell[data-state="short"] {
+  background: color-mix(in srgb, var(--color-critical) calc(16% + var(--heat, 0) * 66%), var(--color-canvas));
+  color: var(--color-fg);
+}
+
+.heat-cell[data-state="covered"] {
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-canvas));
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+.heat-cell[data-state="empty"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+/* Queue rows: a thin accent rule grows on hover or focus. */
+.queue-row {
+  position: relative;
+  transition: background-color 0.3s var(--ease-out-quint);
+}
+
+.queue-row::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleY(0);
+  transition: transform 0.35s var(--ease-out-quint);
+}
+
+.queue-row:hover::before,
+.queue-row:focus-within::before {
+  transform: scaleY(1);
+}
+
+/* Command palette: a native dialog, so focus trapping and Escape come from the browser. */
+.palette {
+  width: min(576px, calc(100vw - 32px));
+  margin: 12vh auto 0;
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+  color: var(--color-fg);
+  box-shadow: 0 32px 80px -32px rgb(0 0 0 / 0.8);
+}
+
+.palette[open] {
+  animation: palette-in 200ms var(--ease-out-quint);
+}
+
+.palette::backdrop {
+  background: rgb(5 8 11 / 0.74);
+  backdrop-filter: blur(3px);
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Skeletons hold the layout while data loads. They pulse only while waiting. */
+.skeleton {
+  background: var(--color-raised);
+  border-radius: var(--radius-md);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}

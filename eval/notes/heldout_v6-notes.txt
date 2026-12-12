@@ -1,0 +1,35 @@
+Judgement calls in heldout_v6_draft.jsonl. Check each one against the guide before you accept the file.
+
+ZONE BY LETTER
+Reports write "in C", "in B", "in A". Same rule as the earlier sets: a bare capital letter names the zone.
+
+PROBLEM-ONLY REPORTS (resource and quantity null, zone kept if named)
+5 spring dried up, 7 water smells bad, 8 no water point, using the stream, 38 drains blocked and rising, 42 truck stuck in mud, 44 path under water.
+Line 7 and line 8 are the closest calls: both describe a water problem with no request in the words.
+
+HEADCOUNTS, NOT QUANTITIES
+4 ninety kids, 12 group of forty, 13 babies: quantity null.
+
+LINE 2, "nothing for two days": HIGH
+A problem that has gone on since yesterday or earlier counts as HIGH under the guide. Two days without water qualifies. Changed from null after review.
+Note: the frozen rule will not catch "two days", so it will return null here. That is a predicted miss, and it should be reported as one.
+Consistency: the third held-out set labelled "water supply cut to the east block, three days now" as null. Under this reading it should have been HIGH. That set is closed, so record the inconsistency in the write-up rather than changing it.
+
+URGENCY FROM EXPLICIT WORDS
+14 "today" HIGH.
+37 "getting worse" HIGH.
+Nothing else in the set has a timing word, so every other urgency is null.
+
+ROUTINE CALLS WITH A JUDGEMENT
+- 1 hand pump broken, women walking two kilometres: EQUIPMENT (the pump is the item that failed).
+- 3 storage bladder leaking: EQUIPMENT (a container).
+- 6 tanker did not arrive, last barrel: WATER. "Last barrel" does not give a timing word.
+- 15 tents leaking, bedding wet: SHELTER (bedding is the effect).
+- 43 two people on a roof, need a boat: OTHER (rescue). No count used, same as the earlier boat reports. Urgency null, although the situation is life-threatening. Strong candidate for review.
+- 45 old man who cannot walk: OTHER (transport), no count used.
+- 46, 47, 48 medics, team and volunteers: status lines, every field null.
+- 50 soap and towels: OTHER. Soap is the main item.
+- 36 boat engine dead: EQUIPMENT, to stay consistent with earlier boat-related equipment.
+
+CORRECTION
+49 uses the corrected number, 25.

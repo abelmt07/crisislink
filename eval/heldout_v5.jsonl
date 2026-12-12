@@ -1,0 +1,50 @@
+{"text": "the pump at the clinic in Zone A has seized, no water for the ward", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "people in zone-b are queuing at the standpipe since dawn, the pressure is gone", "resource_type": "WATER", "quantity": null, "urgency": "HIGH", "zone": "Zone-B"}
+{"text": "no water at all in C, we're melting ice from the freezer", "resource_type": "WATER", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "the reservoir tank on the hill cracked, half the camp is dry", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": null}
+{"text": "need drinking water for about sixty people at the mosque shelter", "resource_type": "WATER", "quantity": 60, "urgency": null, "zone": null}
+{"text": "well in Zone D is contaminated, people are getting sick from it", "resource_type": null, "quantity": null, "urgency": null, "zone": null}
+{"text": "the tanker never came today, we have nothing left in B", "resource_type": "WATER", "quantity": null, "urgency": "HIGH", "zone": "Zone-B"}
+{"text": "water supply cut to the east block, three days now", "resource_type": null, "quantity": null, "urgency": null, "zone": null}
+{"text": "the food distribution in C ran out before everyone was served", "resource_type": "FOOD", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "we have no cooking oil in Zone A, everything is dry", "resource_type": "FOOD", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "a hundred people at the stadium got nothing to eat today", "resource_type": "FOOD", "quantity": null, "urgency": "HIGH", "zone": null}
+{"text": "the rice sacks in zone-b are finished, we're on lentils only", "resource_type": "FOOD", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "need sugar and salt in C, basics are gone", "resource_type": "FOOD", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "the kitchen in Zone A stopped cooking, no gas and no food", "resource_type": "FOOD", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "a tree fell on the tents in Zone B, six families are exposed", "resource_type": "SHELTER", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "the school shelter in C is over capacity, people sleeping in the corridor", "resource_type": "SHELTER", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "need four large tarps in zone-b, the roof is gone", "resource_type": "SHELTER", "quantity": 4, "urgency": null, "zone": "Zone-B"}
+{"text": "people are outside in the rain at the north camp, no shelter", "resource_type": "SHELTER", "quantity": null, "urgency": null, "zone": null}
+{"text": "the shelter in Zone A lost its side walls in the wind", "resource_type": "SHELTER", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "no space left at the church in C, we're sending people away", "resource_type": "SHELTER", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "the kids in zone-b have no dry clothes, everything got soaked", "resource_type": "CLOTHING", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "need warm blankets in Zone A, the nights are freezing", "resource_type": "CLOTHING", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "a mother in C needs clothes for a newborn, nothing fits", "resource_type": "CLOTHING", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "people here are sleeping in wet clothes, we need bedding", "resource_type": "CLOTHING", "quantity": null, "urgency": null, "zone": null}
+{"text": "jackets needed in Zone D, the elderly are cold all night", "resource_type": "CLOTHING", "quantity": null, "urgency": null, "zone": null}
+{"text": "the clinic in Zone B needs painkillers, we're completely out", "resource_type": "MEDICINE", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "a man in C has a deep cut, we have nothing to clean it with", "resource_type": "MEDICINE", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "need antibiotics in zone-b, infections are spreading", "resource_type": "MEDICINE", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "the health tent in Zone A has no supplies, not even gloves", "resource_type": "MEDICINE", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "someone in D needs their blood pressure medicine, we can't find it", "resource_type": "MEDICINE", "quantity": null, "urgency": null, "zone": null}
+{"text": "the clinic in C ran out of rehydration salts", "resource_type": "MEDICINE", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "the big generator in Zone B won't start, the whole block is dark", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "we need a submersible pump in C, the old one is burnt out", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "the radio in zone-b is dead, we can't reach anyone", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "need a welding set in Zone A for the shelter frames", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "the tractor in C broke down, we can't move the supplies", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "we need a chainsaw in Zone D, trees are down everywhere", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": null}
+{"text": "the latrines in zone-b are full, they need emptying", "resource_type": "OTHER", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "no soap anywhere in Zone A, people are eating with dirty hands", "resource_type": "OTHER", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "the washing point in C is broken, water everywhere but not usable", "resource_type": null, "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "need sanitary pads in Zone D, the women are asking", "resource_type": "OTHER", "quantity": null, "urgency": null, "zone": null}
+{"text": "a bus is stuck on the flooded road to Zone B, people inside", "resource_type": "OTHER", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "we need a boat in C, a family is cut off across the water", "resource_type": "OTHER", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "the road to the clinic in Zone A is washed out, no vehicles", "resource_type": null, "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "two men are trapped in a collapsed house in zone-b", "resource_type": "OTHER", "quantity": null, "urgency": "CRITICAL", "zone": "Zone-B"}
+{"text": "the second team arrived in C, they're deploying to the east side now", "resource_type": null, "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "we sent six people to Zone A to help with the distribution", "resource_type": null, "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "the volunteers from the city are here in B, all accounted for", "resource_type": null, "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "we need twenty tarps in C, make it thirty if you can", "resource_type": "SHELTER", "quantity": 30, "urgency": null, "zone": "Zone-C"}
+{"text": "the clinic in Zone A is out of gloves and bandages, both gone", "resource_type": "MEDICINE", "quantity": null, "urgency": null, "zone": "Zone-A"}

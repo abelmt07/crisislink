@@ -10,3 +10,10 @@ web/dist/
 *.zip
 crisislink-stage*/
 *_work/
+*.bak
+candidate/
+api/intake_v4_baseline.py
+logs/
+README-STAGE*.md
+held-out-results.md
+eval/results/results.json

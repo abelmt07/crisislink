@@ -1,0 +1,50 @@
+{"text": "tank's been dry since tuesday, families are walking miles", "resource_type": "WATER", "quantity": null, "urgency": "HIGH", "zone": "Zone-B"}
+{"text": "kids are drinking from the ditch, someone's going to get sick", "resource_type": "WATER", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "the shelter roof gave out in the wind last night", "resource_type": "SHELTER", "quantity": null, "urgency": "HIGH", "zone": "Zone-C"}
+{"text": "we're out of insulin at the clinic and a man is waiting", "resource_type": "MEDICINE", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "no food left for the families in the school hall", "resource_type": "FOOD", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "the generator died, we've got no light and no power for the fridge", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "old woman on the third floor can't get down the stairs", "resource_type": "OTHER", "quantity": null, "urgency": null, "zone": "Zone-C"}
+{"text": "people are sleeping on bare floor, it's getting cold", "resource_type": "CLOTHING", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "the queue for water is getting ugly, we can stretch it a day maybe two", "resource_type": "WATER", "quantity": null, "urgency": "MEDIUM", "zone": "Zone-C"}
+{"text": "we've got a sick baby here and nothing to treat the fever", "resource_type": "MEDICINE", "quantity": null, "urgency": null, "zone": "Zone-B"}
+{"text": "the tarps we had are shredded, rain's coming in", "resource_type": "SHELTER", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "need 500 liters water zone A, urgent", "resource_type": "WATER", "quantity": 500, "urgency": "HIGH", "zone": "Zone-A"}
+{"text": "need 40 jerry cans zone C, urgent", "resource_type": "EQUIPMENT", "quantity": 40, "urgency": "HIGH", "zone": "Zone-C"}
+{"text": "need 20 cots for zone B", "resource_type": "SHELTER", "quantity": 20, "urgency": null, "zone": "Zone-B"}
+{"text": "need 90 food parcels zone A", "resource_type": "FOOD", "quantity": 90, "urgency": null, "zone": "Zone-A"}
+{"text": "need 12 first aid kits zone C", "resource_type": "MEDICINE", "quantity": 12, "urgency": null, "zone": "Zone-C"}
+{"text": "need 8 generators zone B", "resource_type": "EQUIPMENT", "quantity": 8, "urgency": null, "zone": "Zone-B"}
+{"text": "need 60 blankets zone A", "resource_type": "CLOTHING", "quantity": 60, "urgency": null, "zone": "Zone-A"}
+{"text": "need 30 tarps for zone C", "resource_type": "SHELTER", "quantity": 30, "urgency": null, "zone": "Zone-C"}
+{"text": "need 25 buckets zone A", "resource_type": "EQUIPMENT", "quantity": 25, "urgency": null, "zone": "Zone-A"}
+{"text": "need 15 water containers zone B", "resource_type": "EQUIPMENT", "quantity": 15, "urgency": null, "zone": "Zone-B"}
+{"text": "need 200 bottles of water asap, zone unclear", "resource_type": "WATER", "quantity": 200, "urgency": "CRITICAL", "zone": null}
+{"text": "need 3 water tankers urgent, not sure which zone", "resource_type": "WATER", "quantity": 3, "urgency": "HIGH", "zone": null}
+{"text": "need 60 blankets, nobody's sure where", "resource_type": "CLOTHING", "quantity": 60, "urgency": null, "zone": null}
+{"text": "need 5 medical kits, zone not confirmed", "resource_type": "MEDICINE", "quantity": 5, "urgency": null, "zone": null}
+{"text": "we need more tarps", "resource_type": "SHELTER", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "need more drinking water, tank's low", "resource_type": "WATER", "quantity": null, "urgency": "HIGH", "zone": "Zone-C"}
+{"text": "send more food when you can", "resource_type": "FOOD", "quantity": null, "urgency": "LOW", "zone": "Zone-B"}
+{"text": "we need more blankets for the shelter", "resource_type": "CLOTHING", "quantity": null, "urgency": null, "zone": "Zone-A"}
+{"text": "two hundred bottles of water please", "resource_type": "WATER", "quantity": 200, "urgency": null, "zone": "Zone-C"}
+{"text": "forty blankets needed for zone A", "resource_type": "CLOTHING", "quantity": 40, "urgency": null, "zone": "Zone-A"}
+{"text": "three water tankers urgent", "resource_type": "WATER", "quantity": 3, "urgency": "HIGH", "zone": "Zone-B"}
+{"text": "five hundred liters of water asap", "resource_type": "WATER", "quantity": 500, "urgency": "CRITICAL", "zone": "Zone-C"}
+{"text": "50 jerry cans, make it 55", "resource_type": "EQUIPMENT", "quantity": 55, "urgency": null, "zone": "Zone-B"}
+{"text": "need 3 water tankers... actually 4", "resource_type": "WATER", "quantity": 4, "urgency": null, "zone": "Zone-A"}
+{"text": "the tank at the school is empty and we have kids there", "resource_type": "WATER", "quantity": null, "urgency": null, "zone": null}
+{"text": "need about 30 blankets zone A, it's cold tonight", "resource_type": "CLOTHING", "quantity": 30, "urgency": "HIGH", "zone": "Zone-A"}
+{"text": "we only have a few torches left, no rush", "resource_type": "EQUIPMENT", "quantity": null, "urgency": "LOW", "zone": null}
+{"text": "zone B needs water badly, the pump is broken since morning", "resource_type": "WATER", "quantity": null, "urgency": "HIGH", "zone": "Zone-B"}
+{"text": "got 12 families asking for food in the east side", "resource_type": "FOOD", "quantity": 12, "urgency": null, "zone": null}
+{"text": "one of the kids is sick, we need medicine here soon", "resource_type": "MEDICINE", "quantity": null, "urgency": "HIGH", "zone": null}
+{"text": "no blankets left at the shelter on 5th street", "resource_type": "CLOTHING", "quantity": null, "urgency": null, "zone": null}
+{"text": "zone C has enough water for now but we're low on soap", "resource_type": "OTHER", "quantity": null, "urgency": "LOW", "zone": "Zone-C"}
+{"text": "the road to the north camp is blocked, trucks can't get through", "resource_type": null, "quantity": null, "urgency": null, "zone": null}
+{"text": "we have 8 elderly people who need transport out of here tonight", "resource_type": "OTHER", "quantity": 8, "urgency": "HIGH", "zone": null}
+{"text": "someone should come check the toilets in zone D, they're overflowing", "resource_type": "OTHER", "quantity": null, "urgency": null, "zone": null}
+{"text": "we're okay on food but completely out of baby formula", "resource_type": "FOOD", "quantity": null, "urgency": null, "zone": null}
+{"text": "the generator at the clinic died, need fuel or a new one", "resource_type": "EQUIPMENT", "quantity": null, "urgency": null, "zone": null}
+{"text": "sent 4 volunteers to the west gate, they'll wait for instructions", "resource_type": null, "quantity": null, "urgency": null, "zone": null}
+{"text": "running low on everything at the main hall, maybe 20 people here", "resource_type": null, "quantity": null, "urgency": "HIGH", "zone": null}

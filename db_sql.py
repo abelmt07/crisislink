@@ -28,9 +28,9 @@ def _get_pool():
     if _pool is None:
         with _pool_lock:
             if _pool is None:
-                _pool = pooling.MySQLConnectionPool(
-                    pool_name="crisislink", pool_size=5,
-                    pool_reset_session=False, **SQL_CONFIG)
+                    _pool = pooling.MySQLConnectionPool(
+                    pool_name="crisislink", pool_size=20,
+                    pool_reset_session=False, autocommit=True, **SQL_CONFIG)
     return _pool
 
 
@@ -278,12 +278,11 @@ def _recompute_request_status(cursor, request_id: int) -> str:
 def advance_match(match_id: int, action: str, actor_name: str,
                   received_qty: int | None = None) -> dict:
     """
-    Move a match through its lifecycle, keep the supply and request in step,
-    and write an audit event. Rejecting returns the quantity to the supply.
-    Delivering records how much arrived. Any shortfall is kept in shortfall_qty
-    and the unmet amount reopens for re-matching.
-    Raises ValueError if the action is unknown, not allowed from the current
-    state, or the received quantity is invalid.
+    Move a match through its lifecycle, keep the supply and request in step, and write an
+    audit event. Rejecting returns the quantity to the supply. Delivering records how much
+    arrived; any shortfall reopens the unmet amount for re-matching.
+    Raises ValueError if the action is unknown, not allowed from the current state, or the
+    received quantity is invalid.
     """
     if action not in MATCH_TRANSITIONS:
         raise ValueError(f"Unknown action: {action}")
@@ -294,7 +293,8 @@ def advance_match(match_id: int, action: str, actor_name: str,
         if received_qty < 1:
             raise ValueError("Received quantity must be at least 1.")
 
-    conn = get_connection()
+    # A brand-new connection for every change, so no transaction state from earlier reads can leak in.
+    conn = mysql.connector.connect(**SQL_CONFIG)
     cursor = conn.cursor(dictionary=True)
     shortfall = 0
     try:
@@ -316,18 +316,15 @@ def advance_match(match_id: int, action: str, actor_name: str,
 
         if action == "deliver":
             if received_qty > match["matched_qty"]:
-                raise ValueError(f"Received {received_qty} but only "
-                                 f"{match['matched_qty']} were dispatched.")
+                raise ValueError(f"Received {received_qty} but only {match['matched_qty']} were dispatched.")
             shortfall = match["matched_qty"] - received_qty
-            cursor.execute("UPDATE matches SET match_status = %s, matched_qty = %s, "
-                           "shortfall_qty = %s WHERE match_id = %s",
+            cursor.execute("UPDATE matches SET match_status = %s, matched_qty = %s, shortfall_qty = %s "
+                           "WHERE match_id = %s",
                            (to_state, received_qty, shortfall, match_id))
         else:
-            cursor.execute("UPDATE matches SET match_status = %s WHERE match_id = %s",
-                           (to_state, match_id))
+            cursor.execute("UPDATE matches SET match_status = %s WHERE match_id = %s", (to_state, match_id))
 
         new_request_status = _recompute_request_status(cursor, match["request_id"])
-
         cursor.execute("SELECT zone FROM requests WHERE request_id = %s", (match["request_id"],))
         zone = cursor.fetchone()["zone"]
         conn.commit()
@@ -359,3 +356,5 @@ def advance_match(match_id: int, action: str, actor_name: str,
     })
     return {"match_id": match_id, "from": old_status, "to": to_state,
             "request_status": new_request_status, "shortfall_qty": shortfall}
+
+
