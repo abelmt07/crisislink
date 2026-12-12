@@ -1,187 +1,120 @@
-# CrisisLink: Disaster Resource Coordination Platform
+# CrisisLink
 
-CrisisLink helps NGOs, government agencies, and volunteer groups coordinate resource requests and supplies during disasters. It matches requests to available supplies automatically, scores each match, tracks stock as it's allocated, and shows a live situation report.
+A disaster-relief coordination platform. Requests for help are matched to available supplies by urgency and zone, and every change is recorded in an audit log. A local language model can also turn a free-text report into a request form, for a person to check before it is saved.
 
-Built for **Database Concepts for Data Science Lab (TEE7423)**, ESE Mini-Project.
+Built as a portfolio project for SDG 11 (sustainable cities) and SDG 17 (partnerships).
 
-**Live demo:** https://https://crisislink.streamlit.app/
-## SDG Alignment
+## Headline result
 
-- **SDG 11: Sustainable Cities & Communities (Target 11.5):** reduces the time between a shortage appearing on the ground and a matching supply being dispatched.
-- **SDG 17: Partnerships for the Goals (Target 17.16):** one shared schema connects NGOs, government agencies, hospitals, and CSR teams.
+The report reader was tested on 50 reports it had never seen, written from scenarios and labelled before the run. With the reader frozen:
 
-## Features
-
-- Organizations post resource requests and supplies, each with a zone and urgency.
-- `auto_match_requests()` matches open requests to available supplies, most urgent first.
-- Each match gets a score out of 100 (see [Match Scoring](#match-scoring)).
-- Supply stock is reduced as it's allocated, so the same stock can't be promised twice.
-- Requests are marked `MATCHED` when fully covered and `PARTIAL` when partly covered.
-- A per-zone situation report summarizes requested vs. matched quantities.
-- Free-text field reports and an audit event stream are stored in MongoDB.
-
-## Quick Start (Docker, recommended)
-
-Requires Docker Desktop and Python 3.10+.
-
-### 1. Create the `.env` file
-
-In the project root, create a file named `.env`:
-
-```
-MYSQL_USER=root
-MYSQL_PASSWORD=choose_a_password
-MYSQL_HOST=localhost
-MYSQL_PORT=3306
-MONGO_URI=mongodb://localhost:27017
-MONGO_DB=crisislink
-```
-
-`.env` holds local credentials and is listed in `.gitignore`. Don't commit it.
-
-### 2. Start the databases
-
-```bash
-docker compose up -d
-```
-
-This starts MySQL 8 and MongoDB 6, and loads the schema and sample data automatically on first start. The scripts in `docker/mysql-init/` and `docker/mongo-init/` run only when the database volume is created. To rebuild from scratch, run `docker compose down -v` first.
-
-### 3. Set up Python
-
-```bash
-python -m venv venv
-venv\Scripts\activate                 # Windows (macOS/Linux: source venv/bin/activate)
-pip install -r requirements.txt
-```
-
-### 4. Run the app
-
-```bash
-streamlit run app.py
-```
-
-## Using Your Own Databases
-
-- **MySQL:** set the values in `.env` to point at your server, then run `mysql -u root -p < docker/mysql-init/01_schema.sql` followed by `02_sample_data.sql`.
-- **MongoDB Atlas:** set `MONGO_URI` in `.env` to your connection string, for example `mongodb+srv://user:pass@cluster.mongodb.net/`. Then run `mongosh "<uri>" docker/mongo-init/01_setup.js`.
-
-## Tech Stack
-
-| Layer | Technology |
+| Field | Accuracy |
 |---|---|
-| SQL | MySQL 8.0 |
-| NoSQL | MongoDB 6 |
-| Language | Python 3.10+ |
-| Connectors | `mysql-connector-python`, `pymongo`, `python-dotenv` |
-| UI | Streamlit dashboard |
-| Testing | `unittest` |
-| Logging | `logging` module, written to `logs/crisislink.log` |
+| Resource type | 92% |
+| Quantity | 96% |
+| Urgency | 94% |
+| Zone | 94% |
+| All four correct | 78% |
 
-## Database Schema
+No replies failed to parse. The full write-up, including the earlier held-out sets and the problems that were found, is in [`writeup/held-out-results.md`](writeup/held-out-results.md).
 
-```
-organizations (org_id PK, org_name, org_type, contact_person, contact_phone,
-               contact_email, zone, is_active, created_at)
-     |
-     +--< requests (request_id PK, org_id FK, resource_type, resource_name,
-     |              quantity, unit, urgency, zone, status, description, ...)
-     |
-     +--< supplies (supply_id PK, org_id FK, resource_type, resource_name,
-                    quantity, unit, zone, status, created_at)
+**Known weaknesses**
 
-requests --< matches >-- supplies
-matches (match_id PK, request_id FK, supply_id FK, matched_qty, match_score,
-         match_status, matched_at)
-```
+- Numbers describing people, such as "about ninety kids", are sometimes read as quantities. The labels treat them as headcounts.
+- Some urgency phrases are missed by the rule, for example "getting worse" and "two days without water".
+- Problem-only reports, which describe a shortage without asking for anything, are sometimes read as requests.
 
-**Status values**
+## How it works
 
-- `requests.status`: `OPEN`, `MATCHED`, `PARTIAL`, `DISPATCHED`, `DELIVERED`, `CANCELLED`
-- `supplies.status`: `AVAILABLE`, `RESERVED`, `DISPATCHED`, `DEPLETED`
-- `matches.match_status`: `PENDING`, `CONFIRMED`, `REJECTED`, `COMPLETED`
+- **Matching:** each request is scored against available supplies. Zone match, urgency and quantity coverage set the score. Allocation runs most-urgent first and is recorded in MySQL.
+- **Lifecycle:** a match moves from pending to confirmed, dispatched and completed, or is rejected. Each step writes an audit event to MongoDB.
+- **Reader:** a local model (`qwen2.5:7b` through Ollama) proposes request fields from a pasted report. Its answers are checked against fixed lists, the quantity must appear in the text, and the zone must be one the database knows. Urgency comes only from explicit timing words in the report. Nothing is saved until a person checks it and presses save.
 
-### Normalization
+## Stack
 
-- **1NF:** atomic columns, no repeating groups, every table has a primary key.
-- **2NF:** `matches` uses a single-column primary key, so no non-key column can depend on part of a composite key.
-- **3NF:** no transitive dependencies. `zone` is stored directly on each row rather than derived.
-- **BCNF:** every determinant is a candidate key. `UNIQUE(request_id, supply_id)` on `matches` prevents duplicate pairings.
+- **Backend:** Python, FastAPI, pydantic
+- **Databases:** MySQL 8 for requests, supplies and matches; MongoDB 6 for field reports and the audit log
+- **Frontend:** React, Vite, TypeScript, Tailwind, TanStack Query, GSAP
+- **Reader:** Ollama with `qwen2.5:7b`, or the Anthropic API as an option
+- **Admin tool:** Streamlit (`app.py`)
 
-This avoids insertion, update, and deletion anomalies.
+## Setup
 
-## Advanced SQL
+You need Docker Desktop, Python 3.12 or later, Node.js LTS, and Ollama.
 
-1. **Full match report:** 4-table `INNER JOIN`.
-2. **Zone summary:** `GROUP BY` with `SUM`, `COUNT`, `ROUND`, `COALESCE`, and a `LEFT JOIN`.
-3. **Unmet requests:** `NOT IN` sub-query, ordered by urgency using `FIELD()`.
-4. **`auto_match_requests()`:** stored procedure that allocates stock to OPEN requests, most urgent first (see [Matching](#matching)).
-5. **`v_situation_report`:** view for the per-zone dashboard.
+1. **Databases**
 
-**Extra:** `trg_supply_depleted`, a `BEFORE UPDATE` trigger that sets `status = 'DEPLETED'` when a supply's quantity reaches zero.
+   ```powershell
+   docker compose up -d
+   ```
 
-## Matching
+2. **Python environment**
 
-`auto_match_requests()` runs as follows:
+   ```powershell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   python -m pip install -r requirements.txt
+   python -m pip install -r requirements-api.txt
+   ```
 
-1. Selects OPEN requests, ordered by urgency (CRITICAL, HIGH, MEDIUM, LOW), then by `request_id`.
-2. For each request, repeatedly picks the best available supply of the same `resource_type` with stock left, and allocates `MIN(remaining request, supply quantity)`.
-3. Inserts a scored match for each allocation and reduces the supply's quantity. A supply with zero quantity left is marked `DEPLETED`.
-4. Sets the request to `MATCHED` if fully covered, or `PARTIAL` if partly covered. A request with no allocation stays `OPEN`.
+3. **Settings.** Copy `.env.example` to `.env` and fill in the local values. Leave `INTAKE_PROVIDER=ollama` and `INTAKE_URGENCY_MODE=rule` for the results reported here.
 
-Because requests are processed in urgency order, a CRITICAL request can use up stock before a HIGH request gets to it. This is intended.
+4. **Reader model**
 
-### Match Scoring
+   ```powershell
+   ollama pull qwen2.5:7b
+   ```
 
-Each match scores out of 100:
+5. **API**
 
-- **Zone:** 50 if the request and supply are in the same zone, otherwise 10.
-- **Urgency:** CRITICAL 30, HIGH 20, MEDIUM 10, LOW 5.
-- **Quantity coverage:** 20 if the supply covers the full request, otherwise 20 × (supply ÷ request).
+   ```powershell
+   uvicorn api.main:app --reload --port 8000
+   ```
 
-`matching.py` implements the same rules, and `test_validation.py` checks them. The stored procedure and the Python function produce the same scores for the same inputs.
+   Check `http://127.0.0.1:8000/api/health`. Both databases should show `"ok": true`.
 
-## Known Limitations
+6. **Frontend**
 
-- Later runs of `auto_match_requests()` don't top up `PARTIAL` requests. Only `OPEN` requests are considered.
-- Matches are created as `PENDING`. Confirming or rejecting a match isn't yet part of the procedure.
-- Scores reflect zone, urgency, and quantity only. Distance, transport time, and supply expiry aren't modeled.
+   ```powershell
+   cd web
+   npm install
+   npm run dev
+   ```
 
-## MongoDB
+   Open `http://localhost:5173`.
 
-- **`field_reports`:** free-text volunteer reports, indexed on `(zone, timestamp)`, `severity`, and `tags`.
-- **`event_stream`:** audit log, indexed on `timestamp`, `(entity_type, entity_id)`, and `zone`.
+## Reproducing the evaluation
 
-Pipelines:
+From the project root, with the venv active and Ollama running:
 
-1. Zone-wise report summary: `$match`, `$group`, `$sort`, `$project`.
-2. Critical reports with related events: `$match`, `$lookup`, `$size`, `$slice`.
-3. Recent events feed: `$sort`, `$limit`, `$project`.
-
-## Testing
-
-```bash
-python -m unittest test_validation -v
+```powershell
+python eval/eval_intake.py                          # the original 50 reports
+python eval/eval_intake.py eval/heldout_v6.jsonl    # a held-out set
+python eval/check_heldout.py eval/heldout_v6.jsonl  # checks the labels first
 ```
 
-Covers the validators and the match-scoring function. Runs without a database. Expected result: 14 tests, `OK`.
+Saved results are in `eval/results/`. Labelling rules are in `eval/LABELLING.md`, and the judgement calls for each set are in `eval/notes/`.
 
-## Project Structure
+The development sets (`intake_messages.jsonl` and `dev_messages_30.jsonl`) were used to write the reader's rules, so their scores are not a fair test. The held-out sets are the ones to report. All of them are now public, so they can't be reused as a fresh test.
+
+## Project layout
 
 ```
-crisislink/
-├── app.py                   # Streamlit dashboard
-├── db_sql.py                # MySQL operations
-├── db_nosql.py              # MongoDB operations
-├── models.py                # Dataclasses
-├── matching.py              # Score logic (reference, same rules as auto_match_requests)
-├── utils.py                 # Validation and logging
-├── config.py                # Connection settings (reads from .env)
-├── test_validation.py       # Unit tests
-├── requirements.txt
-├── docker-compose.yml       # MySQL + MongoDB containers
-├── docker/
-│   ├── mysql-init/          # schema + sample data (auto-loaded)
-│   └── mongo-init/          # collections + sample docs (auto-loaded)
-└── logs/                    # created at runtime
+api/          FastAPI routes, services, and the report reader (intake.py)
+web/          React frontend
+eval/         evaluation scripts, labelled sets, notes and saved results
+writeup/      results write-up
+docker/       database setup scripts
+app.py        Streamlit admin tool
 ```
+
+## Limitations
+
+- The reader runs on a single laptop with an 8 GB GPU. It is not a hosted service.
+- Labels were written by one person who also designed the rules, so the test reflects that reading of the guide.
+- Half of the held-out set was generated by an AI assistant before it was checked by hand.
+- The matching engine has no real distances or coordinates. Zones are labels.
+
+## Licence
+
+Portfolio project. All rights reserved unless a licence file is added.
