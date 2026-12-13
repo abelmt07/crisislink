@@ -2,7 +2,11 @@
 
 A disaster-relief coordination platform. Requests for help are matched to available supplies by urgency and zone, and every change is recorded in an audit log. A local language model can also turn a free-text report into a request form, for a person to check before it is saved.
 
-Built as a portfolio project for SDG 11 (sustainable cities) and SDG 17 (partnerships).
+Built by Abel Tharakan as a portfolio project for SDG 11 (sustainable cities) and SDG 17 (partnerships). It began as a database lab project and was rebuilt end to end: the backend, the matching and lifecycle logic, the React frontend, the FastAPI layer, and the report reader and its evaluation.
+
+**Live demo:** Upcoming
+
+![Matches board](docs/screenshot-matches.png)
 
 ## Headline result
 
@@ -23,6 +27,16 @@ No replies failed to parse. The full write-up, including the earlier held-out se
 - Numbers describing people, such as "about ninety kids", are sometimes read as quantities. The labels treat them as headcounts.
 - Some urgency phrases are missed by the rule, for example "getting worse" and "two days without water".
 - Problem-only reports, which describe a shortage without asking for anything, are sometimes read as requests.
+
+## Decisions
+
+- **Two databases, on purpose.** Requests, supplies and matches live in MySQL, where allocation needs transactions, stored procedures and triggers. Field reports and the audit log live in MongoDB, because they are append-only and vary in shape.
+- **Allocation is recorded, not just computed.** Every confirm, dispatch, delivery and rejection writes an audit event with the people, quantities and states involved. Rejected matches return their stock.
+- **Urgency is never guessed.** If a report contains no timing words, the reader leaves urgency blank, and a person chooses it before saving. An earlier version defaulted to High, which quietly put invented priority into matching. I removed the default.
+- **A quantity must be written in the report.** A number the model returns is kept only if it appears in the text, so an injected or invented value is dropped.
+- **The zone must be named.** A zone is recorded only if the report names one that the database knows.
+- **The reader is frozen before testing.** Rules and prompt were changed only on development data. The held-out sets were labelled before each run and were not used to tune anything.
+- **Labels are written down.** Each held-out set has a notes file that records every judgement call, so disagreements can be checked.
 
 ## How it works
 
@@ -98,6 +112,8 @@ Saved results are in `eval/results/`. Labelling rules are in `eval/LABELLING.md`
 The development sets (`intake_messages.jsonl` and `dev_messages_30.jsonl`) were used to write the reader's rules, so their scores are not a fair test. The held-out sets are the ones to report. All of them are now public, so they can't be reused as a fresh test.
 
 ## Project layout
+
+- `docs/` screenshots for this README (add before publishing)
 
 ```
 api/          FastAPI routes, services, and the report reader (intake.py)
