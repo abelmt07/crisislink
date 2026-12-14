@@ -3,10 +3,10 @@ import { buttonClasses } from "../components/ui";
 
 export default function ComingSoon({ title, stage }: { title: string; stage?: string }) {
   return (
-    <div className="max-w-[60ch] space-y-4">
-      <h1 className="font-display text-3xl leading-tight font-semibold">{title}</h1>
-      <p className="text-fg-soft">
-        {stage ? `This page is built in ${stage}.` : "There is nothing at this address."}
+    <div className="max-w-[54ch] space-y-4 py-12">
+      <h1 className="font-display text-2xl font-semibold text-fg">{title}</h1>
+      <p className="text-sm text-fg-soft">
+        {stage ? `Scheduled for ${stage}.` : "Route not found."}
       </p>
       <Link to="/" className={buttonClasses("secondary")}>
         Back to Command

@@ -1,17 +1,21 @@
+
 @import "tailwindcss";
 
-/* Spacious foundations, applied to the night operations floor.
-   Typography: Open Sans for text, Montserrat for display, IBM Plex Mono for numbers.
-   Scale: 12, 14, 16, 18, 24, 30, 36 px. One display step exists for totals only.
-   Spacing: 8-point grid. Use multiples of 8px for layout. 4px is allowed for icon and label gaps.
-   Colour is semantic. Teal is the only action colour. Urgency colours mean urgency and nothing else. */
+@custom-variant dark (&:is(.dark *));
+
+/* CrisisLink — Graphite Signal
+   Foundation: charcoal and graphite.
+   Brand: restrained violet.
+   Operational colours: severity and status only.
+*/
+
 @theme {
-  /* Type families */
-  --font-sans: "Open Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Montserrat Variable", "Open Sans Variable", system-ui, sans-serif;
+  /* Typography */
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  /* Type scale: size and line height */
+  /* Type scale */
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
   --text-sm: 0.875rem;
@@ -26,53 +30,72 @@
   --text-2xl--line-height: 2.5rem;
   --text-3xl: 2.25rem;
   --text-3xl--line-height: 2.75rem;
-  /* Display step: reserved for the four totals and the page title. */
-  --text-display: 6rem;
+  --text-display: 3rem;
   --text-display--line-height: 1;
 
   --tracking-display: -0.04em;
 
-  /* Surfaces and text */
-  --color-canvas: #0B1014;
-  --color-panel: #111A21;
-  --color-raised: #17232C;
-  --color-line: #222E38;
-  --color-line-strong: #33434E;
-  --color-fg: #E8EEF2;
-  --color-fg-soft: #A3B1BB;
-  --color-fg-faint: #768794;
+  /* Graphite foundation */
+  --color-canvas: #090B0E;
+  --color-sidebar: #0B0D11;
+  --color-panel: #101318;
+  --color-raised: #171B21;
+  --color-hover: #20252D;
 
-  /* Action */
-  --color-accent: #3FE0D0;
-  --color-accent-hover: #6AEBDD;
-  --color-accent-soft: rgb(63 224 208 / 0.10);
-  --color-accent-line: rgb(63 224 208 / 0.45);
-  --color-focus: #7FF3E6;
+  /* Borders */
+  --color-line: #272D35;
+  --color-line-strong: #39414C;
 
-  /* Urgency and status. Always paired with a text label, never colour alone. */
-  --color-critical: #F0524F;
-  --color-critical-soft: rgb(240 82 79 / 0.12);
-  --color-critical-line: rgb(240 82 79 / 0.55);
-  --color-high: #F59E42;
-  --color-high-soft: rgb(245 158 66 / 0.12);
-  --color-high-line: rgb(245 158 66 / 0.5);
-  --color-medium: #E9D44C;
-  --color-medium-soft: rgb(233 212 76 / 0.10);
-  --color-medium-line: rgb(233 212 76 / 0.45);
-  --color-low: #6CC27A;
-  --color-low-soft: rgb(108 194 122 / 0.12);
-  --color-low-line: rgb(108 194 122 / 0.45);
+  /* Typography */
+  --color-fg: #F1F3F5;
+  --color-fg-soft: #B0B7C1;
+  --color-fg-faint: #818A96;
+  --color-fg-muted: #626C78;
 
-  /* Shape: one radius for controls, cards and panels. Pills only for status. */
+  /* Brand — restrained violet */
+  --color-accent: #B5A0F2;
+  --color-accent-hover: #C5B5F7;
+  --color-accent-soft: rgb(181 160 242 / 0.10);
+  --color-accent-line: rgb(181 160 242 / 0.32);
+  --color-focus: #C5B5F7;
+
+  /* Neutral supporting tones */
+  --color-highlight: #C6B8A0;
+  --color-sand: #BDA477;
+
+  /* Operational urgency and status */
+  --color-critical: #F16D75;
+  --color-critical-soft: rgb(241 109 117 / 0.10);
+  --color-critical-line: rgb(241 109 117 / 0.35);
+
+  --color-high: #E7A85D;
+  --color-high-soft: rgb(231 168 93 / 0.10);
+  --color-high-line: rgb(231 168 93 / 0.32);
+
+  --color-medium: #C8B66D;
+  --color-medium-soft: rgb(200 182 109 / 0.10);
+  --color-medium-line: rgb(200 182 109 / 0.32);
+
+  --color-low: #75B995;
+  --color-low-soft: rgb(117 185 149 / 0.10);
+  --color-low-line: rgb(117 185 149 / 0.32);
+
+  --color-active: #83A7D8;
+
+  /* Shape and motion */
   --radius-md: 6px;
-
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
+  html {
+    color-scheme: dark;
+  }
+
   html,
   body,
   #root {
+    min-height: 100%;
     background: var(--color-canvas);
     color: var(--color-fg);
   }
@@ -81,13 +104,18 @@
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.5;
+    font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Visible focus on every interactive element. 3px ring, 2px offset. */
+  ::selection {
+    background: rgb(181 160 242 / 0.24);
+    color: var(--color-fg);
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
@@ -103,7 +131,7 @@
   }
 }
 
-/* Heat map: each cell's strength is its share of the largest gap, set through --heat. */
+/* Heat map */
 .heat {
   width: 100%;
   min-width: 480px;
@@ -139,29 +167,70 @@
   vertical-align: middle;
   font-size: var(--text-lg);
   color: var(--color-fg-faint);
-  background: var(--color-raised);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-line);
   transition:
     background-color 0.6s var(--ease-out-quint),
     color 0.6s var(--ease-out-quint);
 }
 
-.heat-cell[data-state="short"] {
-  background: color-mix(in srgb, var(--color-critical) calc(16% + var(--heat, 0) * 66%), var(--color-canvas));
-  color: var(--color-fg);
-}
-
-.heat-cell[data-state="covered"] {
-  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-canvas));
-  color: var(--color-accent);
-  font-size: var(--text-sm);
-}
-
-.heat-cell[data-state="empty"] {
+.heat-key {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--color-line);
 }
 
-/* Queue rows: a thin accent rule grows on hover or focus. */
+.heat-cell[data-state="shortage"],
+.heat-key[data-state="shortage"] {
+  background: color-mix(
+    in srgb,
+    var(--color-sand) calc(14% + var(--heat, 0) * 32%),
+    var(--color-raised)
+  );
+  box-shadow: none;
+}
+
+.heat-cell[data-state="shortage"] {
+  color: var(--color-fg);
+}
+
+.heat-cell[data-state="covered"],
+.heat-key[data-state="covered"] {
+  background: color-mix(
+    in srgb,
+    var(--color-low) 12%,
+    var(--color-canvas)
+  );
+  box-shadow: none;
+}
+
+.heat-cell[data-state="covered"] {
+  color: var(--color-low);
+  font-size: var(--text-sm);
+}
+
+.heat-cell[data-state="nodemand"],
+.heat-key[data-state="nodemand"] {
+  background: transparent;
+  box-shadow: none;
+  outline: 1px dashed var(--color-line-strong);
+  outline-offset: -1px;
+}
+
+.heat-cell[data-state="nodemand"] {
+  color: var(--color-fg-soft);
+  font-size: var(--text-sm);
+}
+
+.heat-cell[data-state="norecord"] {
+  color: var(--color-fg-muted);
+}
+
+/* Queue rows */
 .queue-row {
   position: relative;
   transition: background-color 0.3s var(--ease-out-quint);
@@ -185,7 +254,7 @@
   transform: scaleY(1);
 }
 
-/* Command palette: a native dialog, so focus trapping and Escape come from the browser. */
+/* Command palette */
 .palette {
   width: min(576px, calc(100vw - 32px));
   margin: 12vh auto 0;
@@ -202,7 +271,7 @@
 }
 
 .palette::backdrop {
-  background: rgb(5 8 11 / 0.74);
+  background: rgb(0 0 0 / 0.78);
   backdrop-filter: blur(3px);
 }
 
@@ -217,7 +286,7 @@
   }
 }
 
-/* Skeletons hold the layout while data loads. They pulse only while waiting. */
+/* Loading skeletons */
 .skeleton {
   background: var(--color-raised);
   border-radius: var(--radius-md);
@@ -225,11 +294,22 @@
 }
 
 @keyframes skeleton-pulse {
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.5;
   }
   50% {
     opacity: 1;
   }
+}
+
+:root {
+  --destructive-foreground: var(--color-red-700);
+}
+
+.dark {
+  --destructive-foreground: var(--color-red-400);
+}
+
+@theme inline {
+  --color-destructive-foreground: var(--destructive-foreground);
 }

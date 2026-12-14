@@ -19,6 +19,14 @@ const ACTION: Record<string, string> = {
   REJECT: "rejected",
 };
 
+const ACTION_DOT: Record<string, string> = {
+  CREATED: "bg-accent",
+  CONFIRM: "bg-low",
+  DISPATCH: "bg-active",
+  DELIVER: "bg-low",
+  REJECT: "bg-critical",
+};
+
 export function describeEvent(event: AuditEvent): string {
   const entity = ENTITY[event.entity_type] ?? event.entity_type;
   const action = ACTION[event.action] ?? event.action.toLowerCase();
@@ -28,7 +36,6 @@ export function describeEvent(event: AuditEvent): string {
 /** A ledger of changes. Only events that arrived since the last refresh get a highlight. */
 export function ActivityList({ events }: { events: AuditEvent[] }) {
   const reduce = useReducedMotion();
-  // IDs seen on the previous render. Null until the first load, so the initial list does not flash.
   const known = useRef<Set<string> | null>(null);
   const previous = known.current;
 
@@ -37,34 +44,54 @@ export function ActivityList({ events }: { events: AuditEvent[] }) {
   }, [events]);
 
   if (events.length === 0) {
-    return <EmptyState title="No activity yet" body="Every change is recorded here, with who made it and when." />;
+    return (
+      <EmptyState
+        title="No activity yet"
+        body="Every operational change appears here."
+      />
+    );
   }
 
   return (
-    <ol>
+    <ol className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-raised/25">
       {events.map((event) => {
         const isFresh = previous !== null && !previous.has(event.event_id);
+        const dotTone = ACTION_DOT[event.action] ?? "bg-fg-muted";
+
         return (
           <motion.li
             key={event.event_id}
-            className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-6 border-b border-line py-4 last:border-b-0"
-            initial={isFresh && !reduce ? { backgroundColor: "rgba(63, 224, 208, 0.14)" } : false}
-            animate={{ backgroundColor: "rgba(63, 224, 208, 0)" }}
+            className="flex items-start justify-between gap-3 px-4 py-3 transition-colors hover:bg-raised/65"
+            initial={
+              isFresh && !reduce
+                ? { backgroundColor: "rgba(61, 214, 140, 0.14)" }
+                : false
+            }
+            animate={{ backgroundColor: "rgba(61, 214, 140, 0)" }}
             transition={{ duration: reduce ? 0 : 1.8, ease: "easeOut" }}
           >
+            <div className="flex min-w-0 items-start gap-3">
+              <span
+                aria-hidden="true"
+                className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${dotTone}`}
+              />
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-fg">
+                  {describeEvent(event)}
+                </p>
+                <p className="mt-0.5 truncate text-xs text-fg-faint">
+                  {event.actor_name} · {event.zone}
+                </p>
+              </div>
+            </div>
+
             <time
               dateTime={event.timestamp}
               title={formatDateTime(event.timestamp)}
-              className="pt-0.5 font-mono text-xs text-fg-faint"
+              className="shrink-0 pt-0.5 font-mono text-[11px] tabular-nums text-fg-faint"
             >
               {timeAgo(event.timestamp)}
             </time>
-            <div className="min-w-0">
-              <p className="text-base text-fg">{describeEvent(event)}</p>
-              <p className="mt-0.5 truncate text-sm text-fg-soft">
-                {event.actor_name}, {event.zone}
-              </p>
-            </div>
           </motion.li>
         );
       })}

@@ -19,11 +19,11 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (this.state.error) {
       return (
         <main className="mx-auto max-w-xl px-6 py-20">
-          <h1 className="text-2xl font-semibold tracking-tight">This screen could not be shown.</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Something went wrong</h1>
           <p className="mt-3 text-fg-soft">
-            Reload the page. If it happens again, note what you clicked and send it to the developer.
+            Reload the page to restore the workspace.
           </p>
-          <p className="mt-6 rounded-md border border-line bg-panel p-4 font-mono text-sm break-words text-fg-soft">
+          <p className="mt-6 rounded-xl border border-line bg-panel p-4 font-mono text-sm break-words text-fg-soft">
             {this.state.error.message}
           </p>
         </main>

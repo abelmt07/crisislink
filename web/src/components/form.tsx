@@ -3,11 +3,11 @@ import { URGENCY_LEVELS } from "../lib/constants";
 import type { Urgency } from "../lib/types";
 
 const BASE =
-  "w-full rounded-md border bg-raised px-4 text-base text-fg placeholder:text-fg-faint transition-colors duration-200 focus:border-accent";
+  "w-full rounded-lg border bg-raised px-3.5 text-sm text-fg placeholder:text-fg-faint transition-colors duration-200 focus:border-accent focus:outline-none";
 
-const control = (error?: string) => `${BASE} ${error ? "border-critical-line" : "border-line-strong"}`;
+const control = (error?: string) =>
+  `${BASE} ${error ? "border-critical-line" : "border-line-strong"}`;
 
-/** Label above, hint or error below. The control passes its own id and aria wiring. */
 export function Field({
   id,
   label,
@@ -22,17 +22,17 @@ export function Field({
   children: ReactNode;
 }) {
   return (
-    <div className="space-y-2">
-      <label htmlFor={id} className="block text-sm font-medium">
+    <div className="space-y-1.5">
+      <label htmlFor={id} className="block text-xs font-medium text-fg-soft">
         {label}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-sm text-critical">
+        <p id={`${id}-error`} className="text-xs text-critical">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-sm text-fg-faint">
+        <p id={`${id}-hint`} className="text-xs text-fg-faint">
           {hint}
         </p>
       ) : null}
@@ -57,7 +57,7 @@ export function TextField({ id, label, hint, error, ...rest }: TextFieldProps) {
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
-        className={`${control(error)} h-11`}
+        className={`${control(error)} h-10`}
         {...rest}
       />
     </Field>
@@ -80,7 +80,7 @@ export function SelectField({ id, label, hint, error, options, placeholder, ...r
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
-        className={`${control(error)} h-11`}
+        className={`${control(error)} h-10`}
         {...rest}
       >
         {placeholder !== undefined && <option value="">{placeholder}</option>}
@@ -108,7 +108,7 @@ export function TextAreaField({ id, label, hint, error, ...rest }: TextAreaField
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, error, hint)}
-        className={`${control(error)} min-h-28 py-3`}
+        className={`${control(error)} min-h-28 py-2.5`}
         {...rest}
       />
     </Field>
@@ -122,7 +122,6 @@ const TONES: Record<Urgency, string> = {
   CRITICAL: "peer-checked:border-critical-line peer-checked:bg-critical-soft peer-checked:text-critical",
 };
 
-/** Four native radio buttons styled as a segmented control. Arrow keys and focus work as in any radio group. */
 export function UrgencyField({
   idPrefix,
   value,
@@ -136,7 +135,7 @@ export function UrgencyField({
 }) {
   return (
     <fieldset id={`${idPrefix}-urgency`} tabIndex={-1} className="space-y-2">
-      <legend className="text-sm font-medium">Urgency</legend>
+      <legend className="text-xs font-medium text-fg-soft">Urgency</legend>
       <div className="flex flex-wrap gap-2">
         {URGENCY_LEVELS.map((level) => (
           <label key={level} className="cursor-pointer">
@@ -151,22 +150,16 @@ export function UrgencyField({
               className="peer sr-only"
             />
             <span
-              className={`flex min-h-11 items-center rounded-md border border-line-strong px-4 font-mono text-sm text-fg-soft transition-colors duration-200 hover:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-focus peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-canvas ${TONES[level]}`}
+              className={`flex h-9 items-center rounded-lg border border-line-strong bg-raised/70 px-3.5 font-mono text-xs text-fg-soft transition-colors hover:text-fg peer-focus-visible:ring-2 peer-focus-visible:ring-focus ${TONES[level]}`}
             >
               {level}
             </span>
           </label>
         ))}
       </div>
-      {error ? (
-        <p id={`${idPrefix}-urgency-error`} className="text-sm text-critical">
+      {error && (
+        <p id={`${idPrefix}-urgency-error`} className="text-xs text-critical">
           {error}
-        </p>
-      ) : (
-        <p className="text-sm text-fg-faint">
-          {value === null
-            ? "The report gave no timing. Choose how urgent it is."
-            : "How soon the stock is needed. Critical requests are matched first."}
         </p>
       )}
     </fieldset>

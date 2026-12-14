@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* CrisisLink — Obsidian Telemetry
+   Foundation: #07090C canvas, #101319 cards, #181D26 raised surfaces.
+   Borders: subtle rgba(255, 255, 255, 0.06).
+   Brand: Electric Iris-Violet (#8E7BFF) + Mint Emerald (#3DD68C).
+*/
+
+@theme {
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 2.5rem;
+  --text-3xl: 2.25rem;
+  --text-3xl--line-height: 2.75rem;
+  --text-display: 3.25rem;
+  --text-display--line-height: 1;
+
+  --tracking-display: -0.04em;
+
+  /* Obsidian tonal hierarchy */
+  --color-canvas: #07090C;
+  --color-sidebar: #0B0D12;
+  --color-panel: #101319;
+  --color-raised: #181D26;
+  --color-hover: #212733;
+
+  /* Subtle hairline borders */
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.17);
+
+  /* Typography */
+  --color-fg: #F4F6F9;
+  --color-fg-soft: #C4CCD8;
+  --color-fg-faint: #929CAD;
+  --color-fg-muted: #6C7687;
+
+  /* Brand — Electric Iris-Violet */
+  --color-accent: #8E7BFF;
+  --color-accent-hover: #A697FF;
+  --color-accent-soft: rgb(142 123 255 / 0.16);
+  --color-accent-line: rgb(142 123 255 / 0.45);
+  --color-focus: #A697FF;
+
+  /* Neutral supporting tones */
+  --color-highlight: #D5C5A7;
+  --color-sand: #F2A754;
+
+  /* Operational urgency and status */
+  --color-critical: #F26872;
+  --color-critical-soft: rgb(242 104 114 / 0.12);
+  --color-critical-line: rgb(242 104 114 / 0.36);
+
+  --color-high: #F2A754;
+  --color-high-soft: rgb(242 167 84 / 0.12);
+  --color-high-line: rgb(242 167 84 / 0.34);
+
+  --color-medium: #E6C86E;
+  --color-medium-soft: rgb(230 200 110 / 0.12);
+  --color-medium-line: rgb(230 200 110 / 0.34);
+
+  --color-low: #3DD68C;
+  --color-low-soft: rgb(61 214 140 / 0.12);
+  --color-low-line: rgb(61 214 140 / 0.34);
+
+  --color-active: #4F9CF9;
+
+  /* Shape and motion */
+  --radius-md: 8px;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background: var(--color-canvas);
+    color: var(--color-fg);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(142 123 255 / 0.28);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Subtle dot-matrix telemetry surface */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Tactile diagonal hatched fills for pending / unallocated capacity */
+.pattern-hatch-pending {
+  background-color: #161B24;
+  background-image: repeating-linear-gradient(
+    -52deg,
+    rgb(226 232 240 / 0.24) 0px,
+    rgb(226 232 240 / 0.24) 1.5px,
+    transparent 1.5px,
+    transparent 7px
+  );
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+
+.pattern-hatch-unallocated {
+  background-color: rgb(242 167 84 / 0.13);
+  background-image: repeating-linear-gradient(
+    -52deg,
+    rgb(242 167 84 / 0.58) 0px,
+    rgb(242 167 84 / 0.58) 1.5px,
+    transparent 1.5px,
+    transparent 5px
+  );
+}
+
+.pattern-hatch-rejected {
+  background-color: rgb(18 22 30 / 0.7);
+  background-image: repeating-linear-gradient(
+    -52deg,
+    rgb(126 135 150 / 0.24) 0px,
+    rgb(126 135 150 / 0.24) 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+}
+
+/* Command palette */
+.palette {
+  width: min(576px, calc(100vw - 32px));
+  margin: 12vh auto 0;
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 14px;
+  background: var(--color-panel);
+  color: var(--color-fg);
+  box-shadow: 0 32px 80px -28px rgb(0 0 0 / 0.85);
+}
+
+.palette[open] {
+  animation: palette-in 200ms var(--ease-out-quint);
+}
+
+.palette::backdrop {
+  background: rgb(4 6 9 / 0.78);
+  backdrop-filter: blur(5px);
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Loading skeletons */
+.skeleton {
+  background: var(--color-raised);
+  border-radius: 10px;
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}

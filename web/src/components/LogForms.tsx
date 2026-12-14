@@ -20,9 +20,8 @@ const orgOptions = (orgs: OrgOption[]) =>
 const typeOptions = RESOURCE_TYPES.map((type) => ({ value: type, label: titleCase(type) }));
 
 const auditNote = (response: CreatedResponse) =>
-  response.audit_saved ? "" : " The activity entry could not be saved, but the record is stored.";
+  response.audit_saved ? "" : " Activity log pending.";
 
-/** Moves focus to the first field with a problem, in page order. */
 function focusFirst(order: string[], errors: Record<string, string>, prefix: string) {
   const key = order.find((name) => errors[name]);
   if (key) document.getElementById(`${prefix}${key}`)?.focus();
@@ -31,7 +30,7 @@ function focusFirst(order: string[], errors: Record<string, string>, prefix: str
 function FormBanner({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <div role="alert" className="rounded-md border border-critical-line bg-critical-soft px-6 py-4 text-sm">
+    <div role="alert" className="rounded-xl border border-critical-line bg-critical-soft px-4 py-3 text-sm text-fg">
       {message}
     </div>
   );
@@ -39,8 +38,8 @@ function FormBanner({ message }: { message: string | null }) {
 
 function SubmitRow({ label, busy }: { label: string; busy: boolean }) {
   return (
-    <div className="flex justify-end">
-      <Button type="submit" variant="primary" loading={busy}>
+    <div className="flex justify-end pt-1">
+      <Button type="submit" variant="primary" loading={busy} className="rounded-full px-5">
         {label}
       </Button>
     </div>
@@ -69,7 +68,7 @@ function ZoneField({
         value={value}
         onChange={(event) => onChange(event.target.value)}
         error={error}
-        hint="Use the same spelling as existing zones, for example Zone-A."
+        placeholder="Zone-A"
         list={listId}
         autoComplete="off"
         maxLength={50}
@@ -97,7 +96,7 @@ export function RequestForm({ orgs, onLogged, initial }: FormProps & { initial?:
   const { mutation, serverErrors, formError } = useCreate({
     path: "/api/requests",
     afterSuccess: (response) => {
-      onLogged(`Request #${response.id} logged. It waits for the next auto-match.${auditNote(response)}`);
+      onLogged(`Request #${response.id} logged and queued for auto-match.${auditNote(response)}`);
       setResourceName("");
       setQuantity("");
       setDescription("");
@@ -116,12 +115,12 @@ export function RequestForm({ orgs, onLogged, initial }: FormProps & { initial?:
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found: Record<string, string> = {};
-    if (!orgId) found.org_id = "Choose the organisation making the request.";
-    if (!resourceName.trim()) found.resource_name = "Name the resource, for example Drinking water cans.";
+    if (!orgId) found.org_id = "Choose the requesting organisation.";
+    if (!resourceName.trim()) found.resource_name = "Enter a resource name.";
     const amount = Number(quantity);
     if (!Number.isInteger(amount) || amount < 1) found.quantity = "Enter a whole number of at least 1.";
-    if (!urgency) found.urgency = "Choose how urgent this is. The report did not say.";
-    if (!zone.trim()) found.zone = "Enter the zone, for example Zone-A.";
+    if (!urgency) found.urgency = "Select an urgency level.";
+    if (!zone.trim()) found.zone = "Enter a zone, e.g. Zone-A.";
     setErrors(found);
     if (Object.keys(found).length > 0) {
       focusFirst(["org_id", "resource_name", "quantity", "urgency", "zone"], found, "req-");
@@ -141,7 +140,7 @@ export function RequestForm({ orgs, onLogged, initial }: FormProps & { initial?:
   };
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-6">
+    <form onSubmit={submit} noValidate className="space-y-5 rounded-2xl border border-line bg-panel p-5">
       <SelectField
         id="req-org_id"
         label="Organisation"
@@ -151,7 +150,7 @@ export function RequestForm({ orgs, onLogged, initial }: FormProps & { initial?:
         placeholder="Choose an organisation"
         error={shown.org_id}
       />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <SelectField
           id="req-resource_type"
           label="Resource type"
@@ -194,7 +193,6 @@ export function RequestForm({ orgs, onLogged, initial }: FormProps & { initial?:
       <TextAreaField
         id="req-description"
         label="Details"
-        hint="Optional. What is needed and why."
         value={description}
         onChange={(event) => setDescription(event.target.value)}
         maxLength={2000}
@@ -218,7 +216,7 @@ export function SupplyForm({ orgs, onLogged }: FormProps) {
   const { mutation, serverErrors, formError } = useCreate({
     path: "/api/supplies",
     afterSuccess: (response) => {
-      onLogged(`Supply #${response.id} listed. It is available to the next auto-match.${auditNote(response)}`);
+      onLogged(`Supply #${response.id} listed and ready for auto-match.${auditNote(response)}`);
       setResourceName("");
       setQuantity("");
       setErrors({});
@@ -236,11 +234,11 @@ export function SupplyForm({ orgs, onLogged }: FormProps) {
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found: Record<string, string> = {};
-    if (!orgId) found.org_id = "Choose the organisation supplying this stock.";
-    if (!resourceName.trim()) found.resource_name = "Name the resource, for example First aid kits.";
+    if (!orgId) found.org_id = "Choose the supplying organisation.";
+    if (!resourceName.trim()) found.resource_name = "Enter a resource name.";
     const amount = Number(quantity);
     if (!Number.isInteger(amount) || amount < 1) found.quantity = "Enter a whole number of at least 1.";
-    if (!zone.trim()) found.zone = "Enter the zone where the stock is held, for example Zone-A.";
+    if (!zone.trim()) found.zone = "Enter a zone, e.g. Zone-A.";
     setErrors(found);
     if (Object.keys(found).length > 0) {
       focusFirst(["org_id", "resource_name", "quantity", "zone"], found, "sup-");
@@ -257,7 +255,7 @@ export function SupplyForm({ orgs, onLogged }: FormProps) {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-6">
+    <form onSubmit={submit} noValidate className="space-y-5 rounded-2xl border border-line bg-panel p-5">
       <SelectField
         id="sup-org_id"
         label="Organisation"
@@ -267,7 +265,7 @@ export function SupplyForm({ orgs, onLogged }: FormProps) {
         placeholder="Choose an organisation"
         error={shown.org_id}
       />
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <SelectField
           id="sup-resource_type"
           label="Resource type"
@@ -324,7 +322,7 @@ export function OrganisationForm({ orgs, onLogged }: FormProps) {
   const { mutation, serverErrors, formError } = useCreate({
     path: "/api/organizations",
     afterSuccess: (response) => {
-      onLogged(`Organisation #${response.id} registered. You can now log requests and supplies for it.${auditNote(response)}`);
+      onLogged(`Organisation #${response.id} registered.${auditNote(response)}`);
       setName("");
       setPerson("");
       setPhone("");
@@ -338,11 +336,11 @@ export function OrganisationForm({ orgs, onLogged }: FormProps) {
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found: Record<string, string> = {};
-    if (!name.trim()) found.org_name = "Enter the organisation's name.";
+    if (!name.trim()) found.org_name = "Enter the organisation name.";
     if (!person.trim()) found.contact_person = "Enter a contact person.";
-    if (!PHONE.test(phone.trim())) found.contact_phone = "Phone must be exactly 10 digits.";
+    if (!PHONE.test(phone.trim())) found.contact_phone = "Phone must be 10 digits.";
     if (!EMAIL.test(email.trim())) found.contact_email = "Enter a valid email address.";
-    if (!zone.trim()) found.zone = "Enter the zone the organisation works in, for example Zone-A.";
+    if (!zone.trim()) found.zone = "Enter a zone, e.g. Zone-A.";
     setErrors(found);
     if (Object.keys(found).length > 0) {
       focusFirst(["org_name", "contact_person", "contact_phone", "contact_email", "zone"], found, "org-");
@@ -359,8 +357,8 @@ export function OrganisationForm({ orgs, onLogged }: FormProps) {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-6">
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="space-y-5 rounded-2xl border border-line bg-panel p-5">
+      <div className="grid gap-4 sm:grid-cols-2">
         <TextField
           id="org-org_name"
           label="Organisation name"
@@ -390,7 +388,7 @@ export function OrganisationForm({ orgs, onLogged }: FormProps) {
         <TextField
           id="org-contact_phone"
           label="Phone"
-          hint="10 digits, no spaces."
+          hint="10 digits"
           value={phone}
           onChange={(event) => setPhone(event.target.value)}
           inputMode="numeric"

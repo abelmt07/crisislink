@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import type { Match } from "../lib/types";
-import { formatNumber } from "../lib/format";
+import { formatItemName, formatNumber } from "../lib/format";
 import { Button } from "./ui";
 
 type Props = {
@@ -12,10 +12,6 @@ type Props = {
   onConfirm: (receivedQty?: number) => void;
 };
 
-/**
- * A dialog for the two actions that need a second look: recording what arrived,
- * and rejecting a match (which returns its stock to the supplier).
- */
 export default function ActionSheet({ match, mode, busy, onCancel, onConfirm }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [received, setReceived] = useState(String(match.matched_qty));
@@ -42,20 +38,20 @@ export default function ActionSheet({ match, mode, busy, onCancel, onConfirm }: 
 
   return (
     <dialog ref={dialogRef} onClose={onCancel} aria-labelledby="sheet-title" className="palette">
-      <form onSubmit={submit} className="space-y-6 p-6">
-        <div className="space-y-2">
-          <h2 id="sheet-title" className="font-display text-xl font-semibold">
-            {isDeliver ? "Record delivery" : "Reject this match"}
+      <form onSubmit={submit} className="space-y-5 p-6">
+        <div className="space-y-1.5">
+          <h2 id="sheet-title" className="font-display text-lg font-semibold text-fg">
+            {isDeliver ? "Record delivery" : "Reject match"}
           </h2>
           <p className="text-sm text-fg-soft">
-            {match.requested_item} from {match.supplying_org} to {match.requesting_org}
+            {formatItemName(match.requested_item)} · {match.supplying_org} → {match.requesting_org}
           </p>
         </div>
 
         {isDeliver ? (
-          <div className="space-y-3">
-            <label htmlFor="received-qty" className="block text-sm font-medium">
-              Units that arrived
+          <div className="space-y-2.5">
+            <label htmlFor="received-qty" className="block text-xs font-medium text-fg-soft">
+              Units delivered
             </label>
             <input
               id="received-qty"
@@ -69,24 +65,23 @@ export default function ActionSheet({ match, mode, busy, onCancel, onConfirm }: 
               onChange={(event) => setReceived(event.target.value)}
               aria-invalid={!valid}
               aria-describedby="received-help"
-              className="h-11 w-full rounded-md border border-line-strong bg-raised px-4 font-mono text-base text-fg focus:border-accent focus:outline-none"
+              className="h-11 w-full rounded-lg border border-line-strong bg-raised px-4 font-mono text-base tabular-nums text-fg focus:border-accent focus:outline-none"
             />
-            <p id="received-help" className={`text-sm ${valid ? "text-fg-soft" : "text-critical"}`}>
+            <p id="received-help" className={`text-xs ${valid ? "text-fg-faint" : "text-critical"}`}>
               {valid
                 ? shortfall > 0
-                  ? `${formatNumber(shortfall)} units short. The request reopens for re-matching.`
-                  : "Everything arrived. The request closes once all its matches are complete."
-                : `Enter a whole number from 1 to ${formatNumber(match.matched_qty)}.`}
+                  ? `${formatNumber(shortfall)} units short · remainder reopens`
+                  : "Full allocation received"
+                : `Enter 1 to ${formatNumber(match.matched_qty)}`}
             </p>
           </div>
         ) : (
           <p className="text-sm text-fg-soft">
-            The {formatNumber(match.matched_qty)} units go back to the supplier's stock. The match stays on
-            record as rejected.
+            Returns {formatNumber(match.matched_qty)} units to supplier stock.
           </p>
         )}
 
-        <div className="flex flex-wrap justify-end gap-3">
+        <div className="flex flex-wrap justify-end gap-3 pt-1">
           <Button variant="ghost" onClick={onCancel} disabled={busy}>
             Cancel
           </Button>
@@ -96,7 +91,7 @@ export default function ActionSheet({ match, mode, busy, onCancel, onConfirm }: 
             loading={busy}
             disabled={isDeliver && !valid}
           >
-            {isDeliver ? "Record delivery" : "Reject match"}
+            {isDeliver ? "Confirm delivery" : "Reject match"}
           </Button>
         </div>
       </form>

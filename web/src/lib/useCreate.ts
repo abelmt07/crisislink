@@ -1,12 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { ApiError, post } from "./api";
+import { post } from "./api";
 import type { CreatedResponse } from "./types";
 
-/**
- * Posts a new record. Returns the mutation, the server's per-field messages, and one
- * form-level message. After a success it refreshes everything that shows this data.
- */
 export function useCreate({
   path,
   afterSuccess,
@@ -19,22 +15,24 @@ export function useCreate({
   const [formError, setFormError] = useState<string | null>(null);
 
   const mutation = useMutation({
-    mutationFn: (body: unknown) => post<CreatedResponse>(path, body),
+    mutationFn: (payload: Record<string, unknown>) =>
+      post<CreatedResponse>(path, payload),
     onMutate: () => {
       setServerErrors({});
       setFormError(null);
     },
     onSuccess: (response) => {
-      afterSuccess(response);
-      for (const key of ["command", "queue", "matches", "organizations"]) {
+      for (const key of ["command", "queue", "organizations", "table", "audit"]) {
         void queryClient.invalidateQueries({ queryKey: [key] });
       }
+      afterSuccess(response);
     },
     onError: (error) => {
-      if (error instanceof ApiError && Object.keys(error.fields).length > 0) {
-        setServerErrors(error.fields);
+      if (error instanceof Error) {
+        setFormError(error.message);
+      } else {
+        setFormError("The record could not be saved.");
       }
-      setFormError(error instanceof Error ? error.message : "That could not be saved. Try again.");
     },
   });
 
