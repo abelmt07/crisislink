@@ -4,9 +4,17 @@ A disaster-relief coordination platform. Requests for help are matched to availa
 
 Built by Abel Tharakan as a portfolio project for SDG 11 (sustainable cities) and SDG 17 (partnerships). It began as a database lab project and was rebuilt end to end: the backend, the matching and lifecycle logic, the React frontend, the FastAPI layer, and the report reader and its evaluation.
 
-**Live demo:** Upcoming
+**Live demo:** _add link once deployed_
 
-![Matches board](docs/screenshot-matches.png)
+![Command page, top](docs/screenshot-command-top.png)
+
+![Command page, regional operations](docs/screenshot-command-bottom.png)
+
+![Matches board, top](docs/screenshot-matches-top.png)
+
+![Matches board, bottom](docs/screenshot-matches-bottom.png)
+
+![Log page, field report intake](docs/screenshot-log.png)
 
 ## Headline result
 
@@ -113,7 +121,7 @@ The development sets (`intake_messages.jsonl` and `dev_messages_30.jsonl`) were 
 
 ## Project layout
 
-- `docs/` screenshots for this README (add before publishing)
+- `docs/` screenshots used in this README
 
 ```
 api/          FastAPI routes, services, and the report reader (intake.py)
