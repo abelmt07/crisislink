@@ -11,7 +11,7 @@ type ButtonSize = "sm" | "md";
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "border-accent bg-accent text-canvas enabled:hover:bg-accent-hover enabled:hover:border-accent-hover enabled:hover:shadow-[0_0_0_3px_var(--color-accent-soft)]",
+    "border-[#9D8BFF]/40 bg-[#6652D9] text-[#F8F9FC] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(0,0,0,0.45)] enabled:hover:border-[#B0A1FF]/55 enabled:hover:bg-[#725EE4]",
   secondary:
     "border-line-strong bg-raised text-fg enabled:hover:border-accent-line enabled:hover:bg-hover enabled:hover:text-fg",
   ghost:
@@ -60,7 +60,6 @@ export function Button({
   loading = false,
   icon,
   disabled,
-  type = "button",
   className = "",
   children,
   ...rest
@@ -69,7 +68,7 @@ export function Button({
 
   return (
     <motion.button
-      type={type}
+      type="button"
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={buttonClasses(variant, className, size)}

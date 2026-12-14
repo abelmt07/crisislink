@@ -38,100 +38,69 @@ function missingFields(draft: IntakeDraft): string[] {
     .map((key) => LABELS[key] ?? key);
 }
 
-// Live preview rules. These mirror the reader's rules so the preview and Read report agree.
-const PREVIEW_LOW =
-  /\b(not urgent|not urgently|low priority|low|when possible|when you can|whenever|no rush|flexible|next week|for now)\b/i;
-const PREVIEW_CRITICAL =
-  /\b(immediately|critical|emergency|dying|life-threatening|right now|now|struggling|trapped|asap|as soon as possible)\b/i;
-const PREVIEW_HIGH =
-  /\b(urgent|urgently|high priority|today|tonight|tomorrow|since dawn|since morning|since yesterday|since last night|this morning|last night|yesterday)\b/i;
-const PREVIEW_MEDIUM = /\b(medium|this week|within a week|over the next few days)\b/i;
-
-// Checked in order, most specific first.
-const PREVIEW_CATEGORIES: { type: string; pattern: RegExp }[] = [
-  {
-    type: "OTHER",
-    pattern:
-      /\b(soap|hygiene|sanitary|towels?|toilets?|latrines?|school bags?|transport|boats?|buses|evacuat\w*|rescue)\b/i,
-  },
-  {
-    type: "MEDICINE",
-    pattern:
-      /\b(medicines?|medical|insulin|antibiotics?|painkillers?|oxygen|vaccines?|first aid|trauma|bandages?|antiseptic|rehydration|needles?|paracetamol|nurses?|doctors?)\b/i,
-  },
-  {
-    type: "FOOD",
-    pattern:
-      /\b(food|meals?|rice|dal|lentils?|biscuits?|bread|flour|sugar|salt|cooking oil|formula|rations?|milk powder)\b/i,
-  },
-  {
-    type: "EQUIPMENT",
-    pattern:
-      /\b(generators?|pumps?|fuel|chainsaws?|tools?|desks?|wheelchairs?|stretchers?|torch(es)?|flashlights?|batteries|lamps?|drums?|buckets?|jerry ?cans?|containers?|engines?|helmets?|tractors?|ambulances?)\b/i,
-  },
-  { type: "WATER", pattern: /\b(water|tankers?|purification)\b/i },
-  {
-    type: "SHELTER",
-    pattern: /\b(tents?|tarps?|tarpaulins?|shelter|cots?|beds?|mats?|mosquito nets?)\b/i,
-  },
-  {
-    type: "CLOTHING",
-    pattern: /\b(blankets?|clothes|clothing|jackets?|sleeping bags?|bedsheets?|shoes|socks)\b/i,
-  },
-];
-
-// Numbers followed by these words describe people, not stock. The reader treats them as headcounts.
-const PREVIEW_PEOPLE =
-  /^(families?|people|persons?|kids?|children|households?|elderly|women|men|infants?|babies|volunteers?|students?)$/i;
-const PREVIEW_UNITS =
-  /^(litres?|liters?|kits?|packets?|pallets?|vials?|boxes|drums?|tankers?|tents?|tarps?|blankets?|jerry ?cans?|units?|tins?|cans?|bottles?|loaves|cylinders?|sacks?)$/i;
-
 /** Client-side live preview parser so the Structured Request Draft card responds as the operator types. */
 function previewDraftFromText(text: string): IntakeDraft {
   const trimmed = text.trim();
-  const empty: IntakeDraft = {
-    resource_type: null,
-    resource_name: null,
-    quantity: null,
-    unit: null,
-    urgency: null,
-    zone: null,
-    description: null,
-  };
-  if (!trimmed) return empty;
-
-  // Quantity: the first number that is not describing people.
-  let quantity: number | null = null;
-  let unit: string | null = null;
-  for (const match of trimmed.matchAll(/(\d[\d,]*)\s*([A-Za-z-]+)?/g)) {
-    const word = match[2] ?? "";
-    if (PREVIEW_PEOPLE.test(word)) continue;
-    quantity = Number(match[1].replace(/,/g, ""));
-    unit = PREVIEW_UNITS.test(word) ? word.toLowerCase() : null;
-    break;
+  if (!trimmed) {
+    return {
+      resource_type: null,
+      resource_name: null,
+      quantity: null,
+      unit: null,
+      urgency: null,
+      zone: null,
+      description: null,
+    };
   }
 
-  // Zone: "zone B" in any case, or a capital letter after "in". Only A, B and C are known zones.
-  const zoneWord = trimmed.match(/\bzone[\s-]*([abc])\b/i);
-  const zoneLetter = zoneWord?.[1] ?? trimmed.match(/\bin\s+([ABC])\b/)?.[1];
-  const zone = zoneLetter ? `Zone-${zoneLetter.toUpperCase()}` : null;
+  const lower = trimmed.toLowerCase();
+  const qtyMatch = trimmed.match(/(\d[\d,]*)/);
+  const quantity = qtyMatch ? Number(qtyMatch[1].replace(/,/g, "")) : null;
+  const zoneMatch = trimmed.match(/zone[-\s]?([a-z0-9]+)/i);
+  const zone = zoneMatch ? `Zone-${zoneMatch[1].toUpperCase()}` : null;
 
-  // Category: first matching group wins.
-  const category = PREVIEW_CATEGORIES.find((c) => c.pattern.test(trimmed));
-  const resource_type = category ? category.type : null;
+  const urgency: Urgency | null =
+    lower.includes("critical") || lower.includes("cut off") || lower.includes("outage") || lower.includes("immediate")
+      ? "CRITICAL"
+      : lower.includes("urgent")
+        ? "HIGH"
+        : lower.includes("soon")
+          ? "MEDIUM"
+          : null;
 
-  // Urgency: negatives first, then the same timing words the reader uses.
-  // "three days now" describes duration, not urgency, so it is removed before checking "now".
-  const timing = trimmed.replace(/\b(days|hours|weeks)\s+now\b/gi, "");
-  let urgency: Urgency | null = null;
-  if (PREVIEW_LOW.test(timing)) urgency = "LOW";
-  else if (PREVIEW_CRITICAL.test(timing)) urgency = "CRITICAL";
-  else if (PREVIEW_HIGH.test(timing)) urgency = "HIGH";
-  else if (PREVIEW_MEDIUM.test(timing)) urgency = "MEDIUM";
+  const resource_type = lower.includes("water")
+    ? "WATER"
+    : lower.includes("kit") || lower.includes("medical") || lower.includes("trauma") || lower.includes("insulin")
+      ? "MEDICAL"
+      : lower.includes("generator") || lower.includes("power")
+        ? "POWER"
+        : lower.includes("blanket") || lower.includes("tarp") || lower.includes("tent")
+          ? "SHELTER"
+          : lower.includes("food") || lower.includes("ration")
+            ? "FOOD"
+            : null;
+
+  const resource_name = lower.includes("water")
+    ? "Drinking water"
+    : lower.includes("trauma")
+      ? "Trauma surgical kits"
+      : lower.includes("generator")
+        ? "Diesel field generators"
+        : lower.includes("blanket")
+          ? "Thermal blankets"
+          : null;
+
+  const unit = lower.includes("litre") || lower.includes("liter")
+    ? "litres"
+    : lower.includes("kit")
+      ? "kits"
+      : lower.includes("can")
+        ? "cans"
+        : "units";
 
   return {
     resource_type,
-    resource_name: null,
+    resource_name,
     quantity,
     unit,
     urgency,
@@ -510,9 +479,9 @@ function ActiveRegisterCard({
           </h2>
           <p className="mt-0.5 text-xs text-fg-faint">
             {tab === "request"
-              ? "Auto-match pairs open requests against available supply"
+              ? "Ready for matching"
               : tab === "supply"
-                ? "Listed supplies enter auto-match immediately"
+                ? "Live supply pool"
                 : "Registered relief partners"}
           </p>
         </div>

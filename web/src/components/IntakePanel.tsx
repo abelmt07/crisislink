@@ -76,14 +76,10 @@ export default function IntakePanel({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-fg">Field report intake</p>
-          <p className="mt-0.5 text-xs text-fg-faint">
-            Extract structured request fields for review
-          </p>
+          <p className="mt-0.5 text-xs text-fg-faint">Parse field report</p>
         </div>
 
-        <span className="text-xs font-medium text-fg-faint">
-          Manual confirmation required
-        </span>
+        <span className="text-xs font-medium text-fg-faint">Review required</span>
       </div>
 
       {/* Quick-fill Scenario Chips */}

@@ -5,8 +5,8 @@ import gsap from "gsap";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
+  ArrowsLeftRight,
   MagnifyingGlass,
-  Sparkle,
   X,
 } from "@phosphor-icons/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -183,9 +183,7 @@ export default function MatchesPage() {
   const byStatus = (status: MatchStatus) =>
     visibleRows.filter((row) => row.match_status === status);
   const rejected = byStatus("REJECTED");
-  const inFlight = rows.filter(
-    (row) => row.match_status === "CONFIRMED" || row.match_status === "DISPATCHED",
-  ).length;
+  const activeCount = rows.filter((row) => row.match_status !== "REJECTED").length;
   const waiting = rows.filter((row) => row.match_status === "PENDING").length;
 
   const queueRows = queue.data ?? [];
@@ -288,12 +286,12 @@ export default function MatchesPage() {
             Matches
           </h1>
           <span className="inline-flex items-center rounded-full border border-line bg-panel px-3 py-1 font-mono text-xs tabular-nums text-fg-soft whitespace-nowrap">
-            {inFlight} in flight · {waiting} pending
+            {formatNumber(activeCount)} active · {formatNumber(waiting)} pending
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="flex h-9 items-center gap-2 rounded-full border border-line bg-panel px-3.5 text-xs text-fg-faint">
+          <label className="flex h-8.5 items-center gap-2 rounded-lg border border-line bg-panel px-3 text-xs text-fg-faint">
             <span className="whitespace-nowrap">Acting as</span>
             <input
               id="actor"
@@ -311,8 +309,8 @@ export default function MatchesPage() {
             loading={autoMatch.isPending}
             disabled={act.isPending}
             onClick={() => autoMatch.mutate()}
-            icon={<Sparkle size={14} weight="fill" aria-hidden="true" />}
-            className="h-9 rounded-full px-4"
+            icon={<ArrowsLeftRight size={14} weight="bold" aria-hidden="true" />}
+            className="h-8.5 rounded-lg px-3.5"
           >
             Run auto-match
           </Button>
@@ -479,7 +477,7 @@ export default function MatchesPage() {
                 Rejected ({rejected.length})
               </span>
               <span className="text-xs text-fg-faint">
-                Drop match here to reject
+                Drop to reject
               </span>
             </summary>
             <div className="grid max-h-96 gap-3 overflow-y-auto border-t border-line p-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -515,7 +513,7 @@ export default function MatchesPage() {
               Requests awaiting allocation
             </h2>
             <p className="mt-0.5 text-xs text-fg-faint">
-              Ordered by urgency and age
+              By urgency
             </p>
           </div>
 

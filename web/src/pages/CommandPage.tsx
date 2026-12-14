@@ -73,14 +73,23 @@ export default function CommandPage() {
     ? new Date(query.dataUpdatedAt).toISOString()
     : undefined;
 
+  const activeMatchesCount = matches.data
+    ? matches.data.filter((match) => match.match_status !== "REJECTED").length
+    : data
+      ? Number(data.totals.active_matches) || 0
+      : 0;
+
   return (
     <div className="space-y-5">
       <Header
         summary={data ? summarise(data) : "Loading operational snapshot"}
         critical={Boolean(data && data.totals.critical_requests > 0)}
         updatedAt={updatedAt}
-        refreshing={query.isFetching}
-        onRefresh={() => void query.refetch()}
+        refreshing={query.isFetching || matches.isFetching}
+        onRefresh={() => {
+          void query.refetch();
+          void matches.refetch();
+        }}
       />
 
       {query.isError && (
@@ -108,7 +117,11 @@ export default function CommandPage() {
             variants={sectionVariants}
             className="grid gap-4 xl:grid-cols-[minmax(0,1.02fr)_minmax(0,1.48fr)] xl:items-stretch"
           >
-            <HeroColumn totals={data.totals} zones={data.zones} />
+            <HeroColumn
+              totals={data.totals}
+              zones={data.zones}
+              activeMatchesCount={activeMatchesCount}
+            />
             <FulfilmentVelocityChart fulfilment={data.fulfilment} />
           </motion.div>
 
@@ -225,9 +238,11 @@ function Header({
 function HeroColumn({
   totals,
   zones,
+  activeMatchesCount,
 }: {
   totals: CommandSnapshot["totals"];
   zones: CommandSnapshot["zones"];
+  activeMatchesCount: number;
 }) {
   const hasCritical = totals.critical_requests > 0;
   const criticalShare =
@@ -256,7 +271,7 @@ function HeroColumn({
     },
     {
       label: "Active matches",
-      value: Number(totals.active_matches) || 0,
+      value: activeMatchesCount,
       dotTone: "bg-active",
     },
     {

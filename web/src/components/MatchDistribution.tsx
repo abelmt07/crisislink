@@ -178,7 +178,6 @@ export function MatchDistribution({ matches }: Props) {
   );
   const percentages = largestRemainderPercentages(counts);
   const total = counts.reduce((acc, value) => acc + value, 0);
-  const rejectedCount = rows.filter((row) => row.match_status === "REJECTED").length;
 
   const items: Item[] = STATUSES.map((status, index) => ({
     key: status.key,
@@ -211,12 +210,7 @@ export function MatchDistribution({ matches }: Props) {
           >
             {HEADING}
           </h2>
-          <p className="mt-0.5 text-xs text-fg-faint">
-            Active lifecycle
-            {rejectedCount > 0
-              ? ` · ${formatNumber(rejectedCount)} rejected excluded`
-              : ""}
-          </p>
+          <p className="mt-0.5 text-xs text-fg-faint">Active stages</p>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-low-line bg-low-soft px-2.5 py-1 font-mono text-xs tabular-nums text-low whitespace-nowrap">
           {completedPct}% delivered
