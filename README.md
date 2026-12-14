@@ -16,6 +16,8 @@ Built by Abel Tharakan as a portfolio project for SDG 11 (sustainable cities) an
 
 ![Log page, field report intake](docs/screenshot-log.png)
 
+![Records page](docs/screenshot-records.png)
+
 ## Headline result
 
 The report reader was tested on 50 reports it had never seen, written from scenarios and labelled before the run. With the reader frozen:
