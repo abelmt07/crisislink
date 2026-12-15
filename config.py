@@ -32,7 +32,7 @@ SQL_CONFIG = {
     "port": int(_setting("MYSQL_PORT", "3306")),
     "user": _setting("MYSQL_USER", "root"),
     "password": _setting("MYSQL_PASSWORD", ""),
-    "database": "crisislink",
+    "database": _setting("MYSQL_DATABASE", "crisislink"),
     "ssl_disabled": False,
 }
 
