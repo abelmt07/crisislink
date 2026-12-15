@@ -308,6 +308,7 @@ export default function Shell({
         tabIndex={-1}
         className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-20 focus:outline-none sm:px-6 lg:px-8"
       >
+        <ReadOnlyBanner />
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
