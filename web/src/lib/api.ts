@@ -20,10 +20,11 @@ function cleanMessage(msg: string): string {
 }
 
 /** Calls the API and turns failures into one readable sentence, plus per-field messages when the server sent them. */
+const BASE = import.meta.env.VITE_API_URL ?? "";
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(path, {
+    res = await fetch(`${BASE}${path}`, {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
       ...init,
